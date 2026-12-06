@@ -9,6 +9,16 @@ sidebar:
 
 DeepSeek Harness **0.2.x** only (`0.2.0` / `0.2.1`, rc and beta included; `0.3.x` is not supported yet). The plugin installs into **the current profile**, not globally.
 
+> [!WARNING]
+> This package is **not published to npm**, so `dsh plugin ... add @minglink/dsh-jailbreak-workflow` returns 404.
+> Clone and pack it locally once, then use `dsh-workflow` everywhere below:
+>
+> ```bash
+> git clone https://github.com/Minglink/dsh-jailbreak-workflow && cd dsh-jailbreak-workflow
+> pnpm install && pnpm build
+> node scripts/install-local.mjs
+> ```
+
 Run the three prerequisite checks first; if any fails, stop.
 
 ```bash
@@ -24,7 +34,7 @@ echo "$env:DSH_PROFILE_DIR"   # that profile's directory — this is where the p
 ## Web
 
 ```bash
-dsh plugin --profile "$env:DSH_PROFILE" add @minglink/dsh-jailbreak-workflow
+dsh plugin --profile "$env:DSH_PROFILE" add <absolute path to this repo>
 dsh web
 ```
 
@@ -33,7 +43,7 @@ dsh web
 ## Desktop
 
 1. Sidebar **Plugins** → **Add plugin** → **Install third-party plugin**.
-2. Enter `@minglink/dsh-jailbreak-workflow` and click **Install**.
+2. Enter the **absolute path to this repo** (not the package name) and click **Install**.
 3. **Restart** DeepSeek Harness.
 
 ## Verify the install (all three must pass)
@@ -59,7 +69,7 @@ If a step fails, check the table below, then the [FAQ](/dsh-jailbreak-workflow/e
 ## Uninstall and rollback
 
 ```bash
-dsh plugin --profile "$env:DSH_PROFILE" remove @minglink/dsh-jailbreak-workflow
+dsh plugin --profile "$env:DSH_PROFILE" remove <absolute path to this repo>
 ```
 
 On Desktop, select the row in **Plugins** and click **Uninstall**. Uninstalling removes the plugin only — **data stays**:
@@ -69,16 +79,32 @@ On Desktop, select the row in **Plugins** and click **Uninstall**. Uninstalling 
 | Workflows, versions, run records | `~/.dsh/workflow-lite` | Copy the whole directory as a backup before deleting |
 | Skills the plugin installed | the entries it wrote under `~/.agents/skills` | Delete only those entries, not the directory |
 
-Pin a previous version with `dsh plugin --profile "$env:DSH_PROFILE" add @minglink/dsh-jailbreak-workflow@<version>`.
+Pin a previous version with `dsh plugin --profile "$env:DSH_PROFILE" add <absolute path to the older checkout or .tgz>`.
 
 ## Other hosts (without the DSH plugin)
 
 Antigravity / Claude Code / Codex / Grok connect over MCP — nothing to install:
 
 ```bash
-npx -y @minglink/dsh-jailbreak-workflow mcp
+dsh-workflow mcp
 ```
 
-Run `npx -y @minglink/dsh-jailbreak-workflow setup all` for each host's registration snippet.
+Run `dsh-workflow setup all` for each host's registration snippet.
+
+### Magpie
+
+Magpie keeps one registry and hands the server to every agent:
+
+```bash
+magpie library mcp add jailbreak-workflow dsh-workflow mcp agents=codex,antigravity,qoder,zcode,workbuddy,workbuddy-ai
+magpie library sync
+magpie library mcp show jailbreak-workflow
+```
+
+No global command yet? Point at the source tree:
+
+```bash
+magpie library mcp add jailbreak-workflow node "<repo>\lib\cli.mjs" mcp agents=codex
+```
 
 Next: [create your first workflow](/dsh-jailbreak-workflow/en/start/first-workflow/).
