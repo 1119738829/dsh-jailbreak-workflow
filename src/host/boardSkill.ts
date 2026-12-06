@@ -837,6 +837,20 @@ ${TEMPLATE}
 \`\`\`
 `
 
+export function getBoardSkillSpec(): {
+  name: string
+  description: string
+  whenToUse: string
+  content: string
+} {
+  return {
+    name: BOARD_SKILL,
+    description: DESCRIPTION,
+    whenToUse: WHEN_TO_USE,
+    content: CONTENT,
+  }
+}
+
 export function registerBoardSkill(ctx: Context): () => void {
   return ctx.skills.register({
     name: BOARD_SKILL,

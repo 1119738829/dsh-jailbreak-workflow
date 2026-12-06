@@ -55,6 +55,55 @@ export default defineConfig([
     },
   },
   {
+    // Universal host-agnostic runtime + MCP server + Studio server (zero @deepseek-ai runtime deps).
+    entry: { universal: 'src/universal/index.ts' },
+    outDir: 'lib',
+    format: ['esm'],
+    platform: 'node',
+    target: 'es2024',
+    dts: false,
+    clean: false,
+    plugins: [
+      {
+        name: 'universal-zero-dsh-purity',
+        resolveId(source: string) {
+          if (source.startsWith('@deepseek-ai/')) {
+            throw new Error(
+              `universal bundle purity: "${source}" is forbidden in host-agnostic universal runtime`,
+            )
+          }
+          return null
+        },
+      },
+    ],
+  },
+  {
+    // Universal CLI (`dsh-workflow mcp | studio | import | setup | sync-skills`).
+    entry: { cli: 'src/universal/cli.ts' },
+    outDir: 'lib',
+    format: ['esm'],
+    platform: 'node',
+    target: 'es2024',
+    dts: false,
+    clean: false,
+    outputOptions: {
+      banner: '#!/usr/bin/env node',
+    },
+    plugins: [
+      {
+        name: 'cli-zero-dsh-purity',
+        resolveId(source: string) {
+          if (source.startsWith('@deepseek-ai/')) {
+            throw new Error(
+              `cli bundle purity: "${source}" is forbidden in host-agnostic CLI runtime`,
+            )
+          }
+          return null
+        },
+      },
+    ],
+  },
+  {
     // Browser half: the React Flow canvas, the workflow picker, the plan preview.
     entry: { client: 'src/client/index.ts' },
     outDir: 'lib',

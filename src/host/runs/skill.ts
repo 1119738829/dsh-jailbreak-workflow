@@ -139,6 +139,20 @@ summary、verdict、error、by 写空串 = 清掉；outputs 给空列表 = 清�
  * 注册 skill；`skills` 服务不在时什么也不做（计划里的「运行状态」段照写）。
  * @returns 注销器。
  */
+export function getRunStateSkillSpec(): {
+  name: string
+  description: string
+  whenToUse: string
+  content: string
+} {
+  return {
+    name: RUN_STATE_SKILL,
+    description: DESCRIPTION,
+    whenToUse: WHEN_TO_USE,
+    content: CONTENT,
+  }
+}
+
 export function registerRunStateSkill(ctx: Context): () => void {
   return ctx.skills.register({
     name: RUN_STATE_SKILL,

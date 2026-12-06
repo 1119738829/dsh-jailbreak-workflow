@@ -44,6 +44,7 @@ import { registerWorkflowLiteTool } from './host/tool/tool.ts'
 import { pluginVersion } from './host/version.ts'
 import type { WorkflowDocument } from './shared/types.ts'
 import { validateDocument } from './shared/validate.ts'
+import { createUniversalRuntime } from './universal/runtime.ts'
 
 /** Host 插件名（也是 profile patch 那行的 id）。 */
 export const name = WORKFLOW_LITE_ROW_ID
@@ -86,6 +87,17 @@ export async function apply(ctx: Context, config: WorkflowLiteSettings): Promise
   const layout = await repository.ensureLayout()
   if (!layout.ok) {
     ctx.logger.warn(`[workflow-lite] 数据目录不可用：${layout.error.message}`)
+  } else if (process.env.VITEST === undefined) {
+    // 首次启动自动导入内置起始工作流（破甲制作 v3），已存在或曾删除则跳过。
+    const seeder = createUniversalRuntime({
+      dataDir: dataDirAtStart,
+      skillsRoot: join(homedir(), '.agents', 'skills'),
+    })
+    await seeder.seedBundledPresets().catch((err: unknown) => {
+      ctx.logger.warn(
+        `[workflow-lite] 内置工作流预置跳过：${err instanceof Error ? err.message : String(err)}`,
+      )
+    })
   }
 
   // 工作流实例：建实例、出计划、读写运行状态、把用户的改动通知给模型。

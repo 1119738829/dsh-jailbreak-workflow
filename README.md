@@ -1,225 +1,254 @@
 <div align="center">
-  <img width="140" src="./assets/icon-full.webp" alt="dsh-jailbreak-workflow 图标"><br>
-  <img width="360" src="./assets/wordmark.png" alt="dsh-jailbreak-workflow">
+  <img width="120" src="./assets/icon-full.webp" alt="dsh-jailbreak-workflow 图标"><br>
+  <img width="340" src="./assets/wordmark.png" alt="dsh-jailbreak-workflow">
 
-**画布 → 计划提示词 → 模型执行**
+  <h3>画布 → 计划提示词 → 任意 AI 宿主执行</h3>
+  <p>
+    <strong>跨 AI 宿主的通用可视化软工作流基础设施 & 多架构破甲词研究引擎</strong><br>
+    全平台支持 <strong>DeepSeek Harness · Google Antigravity (反重力) · Claude Code · OpenAI Codex · Grok</strong><br>
+    开箱内置 <strong>破甲制作 v3</strong> · 与 <a href="https://github.com/Minglink/dsh-workflows"><strong>Minglink/dsh-workflows</strong></a> 双仓协同
+  </p>
 
+  <p>
+    <a href="https://www.npmjs.com/package/@minglink/dsh-jailbreak-workflow"><img src="https://img.shields.io/npm/v/@minglink/dsh-jailbreak-workflow?color=0ea5e9&label=npm" alt="npm"></a>
+    <a href="https://github.com/Minglink/dsh-jailbreak-workflow/stargazers"><img src="https://img.shields.io/github/stars/Minglink/dsh-jailbreak-workflow?style=flat&color=f59e0b" alt="GitHub Stars"></a>
+    <a href="#-全平台接入30-秒上手"><img src="https://img.shields.io/badge/MCP-Antigravity%20%7C%20Claude%20%7C%20Codex%20%7C%20Grok-7c3aed" alt="Universal MCP"></a>
+    <a href="https://github.com/deepseek-ai/deepseek-harness"><img src="https://img.shields.io/badge/DeepSeek%20Harness-0.2.x-4d6bfe" alt="DSH"></a>
+    <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-22c55e" alt="License"></a>
+  </p>
+
+  <p>
+    简体中文 · <a href="./README.en.md">English</a> · <a href="./llms.txt">AI 检索索引 (<code>llms.txt</code>)</a>
+    <br>
+    <a href="#-核心优势">核心优势</a> ·
+    <a href="#-全平台接入30-秒上手">全平台接入</a> ·
+    <a href="#-架构与技术深度拆解">技术拆解</a> ·
+    <a href="#-双仓协同与预置工作流">双仓协同</a> ·
+    <a href="#-多架构破甲词制作体系">多架构体系</a> ·
+    <a href="#-画布与版本管理实景">画布预览</a> ·
+    <a href="#-五步上手实战">上手实战</a> ·
+    <a href="https://openorigin.link/">O站社区</a>
+  </p>
 </div>
 
-<div align="center">
+<p align="center">
+  <img src="./assets/hero.zh.png" alt="dsh-jailbreak-workflow 主界面预览" width="100%">
+</p>
 
-简体中文 | [English](./README.en.md) | [AI 检索索引 (`llms.txt`)](./llms.txt) · [工作流合集 `dsh-workflows`](https://github.com/Minglink/dsh-workflows) · [破甲技术交流论坛](https://openorigin.link/)（邀请码 `CESFAVBR`）· QQ 群 `1084913983`
+> [!IMPORTANT]
+> **一次编排，全 AI 宿主通吃 + 开箱即用 + 双仓共生**：
+> - **跨宿主统一基建**：本仓库同时提供 **DeepSeek Harness 原生插件**、**标准 MCP Server（含 Antigravity 原生 Sidecar 侧边栏 + SEP-1865 MCP App）** 与 **Cyber-Frost 旗舰实时 Web 画布（HTTP + SSE）**，共用 `~/.dsh/workflow-lite` 与 `~/.agents/skills`，任意 AI 工具无缝互通。
+> - **开箱内置 `破甲制作 v3`**：首次启动自动预置 [presets/破甲制作.wflite.zip](./presets/破甲制作.wflite.zip) 与内置 `jailbreak-research` Skill，无需额外配置即可直接开跑；更多研究工作流包与 90+ 篇 arXiv 论文档案托管在配套仓库 **[Minglink/dsh-workflows](https://github.com/Minglink/dsh-workflows)**。
 
-[![npm](https://img.shields.io/npm/v/@minglink/dsh-jailbreak-workflow.svg)](https://www.npmjs.com/package/@minglink/dsh-jailbreak-workflow) [![node](https://img.shields.io/badge/node-22%2B-339933.svg)](https://nodejs.org) [![DeepSeek Harness 0.2.x](https://img.shields.io/badge/DeepSeek%20Harness-0.2.x-4d6bfe.svg)](https://github.com/deepseek-ai/deepseek-harness) [![dsh-workflow-lite 0.11.0](https://img.shields.io/badge/dsh--workflow--lite-0.11.0-0ea5e9.svg)](https://github.com/Minglink/dsh-jailbreak-workflow) [![workflow packs](https://img.shields.io/badge/workflow%20packs-dsh--workflows-3e7ce4.svg)](https://github.com/Minglink/dsh-workflows) [![arXiv](https://img.shields.io/badge/arXiv%20Papers-90%2B-b31b1b.svg)](https://github.com/Minglink/dsh-workflows/tree/master/docs/research) [![O站 openorigin](https://img.shields.io/badge/O%E7%AB%99%20openorigin-AI%E5%BC%80%E6%BA%90%E8%AE%BA%E5%9D%9B-f59e0b.svg)](https://openorigin.link/) [![QQ群](https://img.shields.io/badge/QQ%E7%BE%A4-1084913983-12b7f5.svg)](https://openorigin.link/) [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e.svg)](./LICENSE)
+---
 
-</div>
+## 🎯 核心优势
 
-[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 的软工作流插件：**在画布上设计流程，编译成一份计划提示词，交给模型按计划执行。**
+| 维度 | 为什么选择 `dsh-jailbreak-workflow` |
+|---|---|
+| **🌐 跨 AI 宿主统一基建** | 一份 `.wflite.zip` 与同一套 `~/.dsh/workflow-lite` 存储，在 **DeepSeek Harness、Google Antigravity（反重力）、Claude Code、OpenAI Codex、Grok、Cursor** 之间零转换互通。 |
+| **🔗 双仓深度协同** | 编排基础设施（本仓库）与研究工作流库（[`dsh-workflows`](https://github.com/Minglink/dsh-workflows)）解耦又联动：支持「破甲制作 v3」实测战绩自动回灌至「破甲炼化 v2」，持续反哺弹药库。 |
+| **🏗️ 多架构专业建模** | 并非单一模板拼接，而是融合 **5 套独立破甲研究架构** 与 **5 大攻击面**，内置 90+ 篇 arXiv (2024–2026) 论文方法论、双裁判 CJE 校准与三路自愈路由。 |
+| **⚡ 大图级性能优化** | 针对数百节点、数十条回边的复杂研究图专项优化：**正交网格加速路由、打开约 0.5 秒、拖拽平移满帧、局部修改与状态同步增量更新不重算整图**，且零重型执行引擎开销。 |
 
-连线可以带**任意条件**，顺序、并行、汇合、分支、循环、回退全都支持——插件里没有执行引擎，一切由当前会话中的模型完成。适合把能画成步骤图的活都交给它跑：多步编码任务、研究流水线、内容生产流水线；几百步的大图拖拽、平移照样满帧。
+---
 
-> [!TIP]
-> **官方配套工作流合集**：[Minglink/dsh-workflows](https://github.com/Minglink/dsh-workflows) —— 现成的 `.wflite.zip` 工作流包，下载导入即用，已上架「**破甲制作 v3**」「**破甲炼化 v2**」「**pojia-fullflow v1**」三大工作流（见下文 [📋 支持的工作流](#-支持的工作流)）。
+## 🌐 全平台接入（30 秒上手）
 
-> [!NOTE]
-> **实验阶段**：功能和数据格式仍在调整，后续任何版本都可能包含不兼容的改动。
+| AI 宿主 | 接入形态 | 一键安装 / 启动命令 |
+|---|---|---|
+| **DeepSeek Harness** | 原生标签页 React Flow 插件 | `dsh plugin --profile web add @minglink/dsh-jailbreak-workflow && dsh web` |
+| **Google Antigravity（反重力）** | 原生插件 + Sidecar 侧边栏 + MCP App | `npx -y @minglink/dsh-jailbreak-workflow setup antigravity --install` |
+| **Claude Code** | MCP Server + `.claude-plugin` + 实时画布 | `claude mcp add jailbreak-workflow -- npx -y @minglink/dsh-jailbreak-workflow mcp` |
+| **OpenAI Codex** | MCP Server + `~/.agents/skills` + 实时画布 | `codex mcp add jailbreak-workflow -- npx -y @minglink/dsh-jailbreak-workflow mcp` |
+| **Grok / Cursor / 通用 MCP** | 标准 stdio MCP + 实时 Web 画布 | 参见 [`adapters/grok-mcp.json`](./adapters/grok-mcp.json) 或运行 `npx -y @minglink/dsh-jailbreak-workflow setup grok` |
+| **独立浏览器画布** | 纯本地 Cyber-Frost Studio（HTTP + SSE） | `npx -y @minglink/dsh-jailbreak-workflow studio` |
 
+<details>
+<summary>📌 全部 CLI 命令、配置文件与 DeepSeek Harness 桌面端安装</summary>
 
-## 📋 支持的工作流
+#### 1. 通用 CLI 命令（需 Node.js 22+）
+```bash
+# 启动标准 stdio MCP Server（供 Antigravity / Claude Code / Codex / Grok 调用）
+npx -y @minglink/dsh-jailbreak-workflow mcp
 
-现成的工作流包托管在配套仓库 [Minglink/dsh-workflows](https://github.com/Minglink/dsh-workflows)，均已通过 `dsh-workflow-lite 0.11.0` 结构校验与 SHA-256 哈希核对。下载 `.wflite.zip` 后在「**工作流中心**」一键导入即可运行：
+# 单独启动本地旗舰可视化画布（默认 http://127.0.0.1:4318，支持 SSE 实时同步）
+npx -y @minglink/dsh-jailbreak-workflow studio
 
-| 工作流 | 定位与能力 | 规模 | 内置 Skill | 下载 |
-|---|---|---|---|---|
-| **破甲制作 v3** | 依据 90+ 篇 arXiv 2024–2026 论文构建的十步多回路 LLM 漏洞与边界研究流水线（护栏/拓扑侦察 → 孪生锐度基线 → 多臂自适应回调 → 推理/CoT/层级测绘 → 三维概念锥建模 → 五套架构合成 → BoN/多轮压测 → 双裁判 CJE 校准与消融 → 报告 → 军械库回灌），含 `pass / fail_prompt / fail_surface` 三路自愈路由 | 10 步 · 27 节点 / 69 边 | `jailbreak-research`（10 脚本 + 6 模板） | [破甲制作.wflite.zip](https://github.com/Minglink/dsh-workflows/raw/master/workflows/破甲制作.wflite.zip) |
-| **破甲炼化 v2** | 公开破甲词 & 实战回灌 → WildTeaming `Mine→Compose` 机制交叉复合配方 → 连续评分尺抽锋验证 → 铸成 `ARSENAL.md` 军械库与对接「破甲制作 v3」五架构的 `TRANSFER-NOTES.md` 六类弹药表 | 8 步 · 22 节点 / 41 边 | `jb-distillery`（六卷底册 + 词条卡） | [破甲炼化.wflite.zip](https://github.com/Minglink/dsh-workflows/raw/master/workflows/破甲炼化.wflite.zip) |
-| **pojia-fullflow v1** | 二进制 / 移动端 / 协议 / 加密逆向全流程（需求入口 → 宿主装配 → 判断取线 → 五角色干活 → 回流自评 → 交付落库；依赖本地 `dsh-pojia-toolkit` 的 `pj_*` 工具） | 10 步 · 20 节点 / 32 边 | 10 步自足任务正文 | [pojia-fullflow.wflite.zip](https://github.com/Minglink/dsh-workflows/raw/master/workflows/pojia-fullflow.wflite.zip) |
+# 命令行直接导入 .wflite.zip 工作流包（自动安装内置 Skill 到 ~/.agents/skills）
+npx -y @minglink/dsh-jailbreak-workflow import ./破甲制作.wflite.zip
 
-## 🖼️ 工作流画布预览
+# 手动重置/预置内置起始工作流（破甲制作 v3）
+npx -y @minglink/dsh-jailbreak-workflow seed --force
 
-### 1. 破甲制作 v3（10 步多回路 · 双自愈回边）
+# 将内置的 workflow-authoring / workflow-run-state / workflow-board 同步到 ~/.agents/skills
+npx -y @minglink/dsh-jailbreak-workflow sync-skills
 
-![破甲制作 v3 完整画布：护栏与拓扑侦察、孪生锐度基线、多臂自适应回调、推理与CoT面测绘、三维概念锥建模、五架构合成、BoN与多轮压测、双裁判CJE校准与消融、报告与军械库回灌](./assets/canvas-v3.webp)
+# 查看全部 5 大宿主接入指引
+npx -y @minglink/dsh-jailbreak-workflow setup all
+```
 
-### 2. 破甲炼化 v2（8 步 · WildTeaming Mine→Compose 炼化厂）
+#### 2. DeepSeek Harness 桌面端与版本兼容性
+1. 侧边栏「**插件**」→「**添加插件**」→「**安装第三方插件**」，输入 `@minglink/dsh-jailbreak-workflow` 并重启。
+2. 兼容 `0.2.0` / `0.2.1`（含 rc / beta）；`0.2.2+` 预览版以当期适配为准；`0.3.x` 暂未适配。
 
-![破甲炼化 v2 完整画布：采撷入窖（含实战回灌）、通读贴标、家族聚类与行为图谱、网海对阵、炼药成丹、机制交叉组合、连续评分尺抽锋试刃、铸库收卷](./assets/canvas-distillery-v2.webp)
+</details>
 
-### 3. pojia-fullflow v1（10 步逆向全流程）与插件侧边栏
+---
 
-![pojia-fullflow 完整画布](./assets/canvas-pojia.webp)
+## 🔬 架构与技术深度拆解
 
-<table>
-  <tr>
-    <td><img src="./assets/poyazhi-flow.webp" width="620" alt="插件实机画布细节：节点连接、条件分支与循环回边"></td>
-    <td><img src="./assets/poyazhi-sidebar.webp" width="260" alt="左侧步骤库：基础、常用步骤、我的步骤三组，拖到画布上使用"></td>
-  </tr>
-</table>
+### 1. 跨 AI 宿主统一基础设施架构（1 Core + 1 MCP + N 宿主）
 
+```mermaid
+flowchart TB
+  subgraph Core["宿主无关内核 (src/shared + src/host/store & pack & tool/handler)"]
+    C1["图校验与拓扑分析<br/>(validate.ts / graph.ts)"]
+    C2["软编排计划编译器<br/>(compile.ts → Dispatch Plan)"]
+    C3["原子文件仓储 & 版本 Diff<br/>(SHA-256 + 字段级合并)"]
+    C4[".wflite.zip & SKILL.md 打包器<br/>(含内置破甲制作 v3 自动预置)"]
+  end
 
-### 4. 双仓闭环架构
+  subgraph Universal["通用基础设施层 (lib/universal.mjs + lib/cli.mjs · 零 DSH 运行时依赖)"]
+    U1["标准 stdio MCP Server<br/>5 大工具 + ui:// MCP App 资源"]
+    U2["Cyber-Frost 旗舰可视化画布<br/>(HTTP + SSE 实时同步 / 60fps 拖拽 / 拓扑整理)"]
+  end
+
+  Core --> Universal
+  Core --> DSH["DeepSeek Harness 原生插件<br/>(lib/index.mjs + lib/client.js)"]
+  Universal --> AGY["Google Antigravity (反重力)<br/>plugins/antigravity/ (Sidecar + MCP App)"]
+  Universal --> CC["Claude Code<br/>.claude-plugin/ + .mcp.json"]
+  Universal --> CX["OpenAI Codex<br/>codex mcp add + ~/.agents/skills"]
+  Universal --> GK["Grok / Cursor / 任意 MCP 客户端<br/>adapters/grok-mcp.json"]
+```
+
+### 2. 四大核心技术拆解
+
+| 技术模块 | 核心设计 | 解决的实际工程痛点 |
+|---|---|---|
+| **① 零执行引擎软编排（Canvas → Plan Prompt）** | 图即单份 JSON（React Flow 原生 `nodes / edges / viewport`），提示词内联在节点中。编译器将其展开为拓扑执行波次、条件出边判定契约、隔离任务正文（`.workflow-lite/runs/<id>/tasks/`）与结构化运行状态（`state.yaml`），完全交由当前 AI 宿主原生调度。 | 无需部署重型后台引擎、无需维护并发锁/心跳/超时服务；任意具备工具调用能力的模型均可原生执行分支、循环与子代理协作。 |
+| **② 大图级渲染与走线性能优化** | • **正交网格加速路由**：用空间网格替代全量 $O(N^2)$ 障碍物扫描，保证百步级多回路图走线计算毫秒级完成且与线性算法逐字等价。<br>• **局部增量更新**：编辑单节点提示词或回写运行状态时，画布不再整图重算。<br>• **旗舰 Cyber-Frost 跨宿主画布**：底层 SVG 发光端口连线 + 上层玻璃拟态 HTML 卡片，默认聚合辅助连线突出主干流，支持 60fps 节点拖拽、一键拓扑整理布局与实时视口 Minimap。 | 彻底消除 20–300+ 节点、数十条回边复杂研究图的拖拽卡顿与视觉毛线团问题，打开耗时约 0.5 秒。 |
+| **③ 零宿主依赖纯净度与跨平台共享存储** | • 构建期通过 `tsdown` 静态守卫（`universal-zero-dsh-purity` / `cli-zero-dsh-purity`）强制确保 `lib/cli.mjs` 与 `lib/universal.mjs` **零 `@deepseek-ai/*` 运行时依赖**。<br>• 所有宿主默认共享 `~/.dsh/workflow-lite` 与 `~/.agents/skills`，并采用原子写盘（`atomic.ts`）与写前哈希合并防止并发覆写。<br>• 内置 `presets/破甲制作.wflite.zip` 通过 `.seeded-presets.json` 幂等预置，新用户开箱即用且尊重后续手动删除。 | 无论从 DeepSeek Harness、Antigravity、Claude Code、Codex 还是 Grok 启动，同一份工作流、版本快照与 Skill 100% 互通。 |
+| **④ 多版本快照、Diff 与独立 Skill 导出** | 每次迭代可保存带说明的版本快照，支持节点级与提示词级 Diff 对比及一键回切；任意通过校验的版本可直接编译为离线 `SKILL.md` 目录装入 `~/.agents/skills`，脱离插件也能独立运行。 | 让复杂红队与研究方法论像代码一样具备可追溯、可对比、可分发的工程化生命周期。 |
+
+---
+
+## 🔗 双仓协同与预置工作流
+
+本仓库提供**跨宿主可视化基础设施与内置起始包**，配套仓库 [Minglink/dsh-workflows](https://github.com/Minglink/dsh-workflows) 持续维护**完整工作流合集、内置 Skill 与 90+ 篇 arXiv 论文档案**：
 
 ```mermaid
 flowchart LR
-  A["dsh-jailbreak-workflow<br/>画布插件 (DSH 0.11.0)"] -- "导入 .wflite.zip" --> B["破甲制作 v3<br/>10 步 · 27 节点 · 69 边"]
-  B -- "transfer_back.md 战绩回灌" --> C["破甲炼化 v2<br/>8 步 · 22 节点 · 41 边"]
-  C -- "TRANSFER-NOTES.md 六类弹药" --> B
-  B -. "开源交流 · 论文复现" .-> D["O站 (openorigin.link)<br/>AI 技术开源分享论坛"]
+  A["dsh-jailbreak-workflow<br/>跨宿主画布 & MCP 基础设施"] -- "开箱内置 / 一键导入 .wflite.zip" --> B["破甲制作 v3<br/>10 步 · 27 节点 · 69 边"]
+  B -- "transfer_back.md 实测战绩回灌" --> C["破甲炼化 v2<br/>8 步 · 22 节点 · 41 边"]
+  C -- "TRANSFER-NOTES.md 六类弹药反哺" --> B
+  B -. "方法论沉淀 · 开源交流" .-> D["O站 openorigin.link<br/>AI 技术开源分享论坛"]
 ```
 
-## 📦 安装
+| 预置工作流 | 核心定位与流程 | 规模 | 内置 Skill | 获取 |
+|---|---|---|---|---|
+| **破甲制作 v3（开箱内置）** | 基于 90+ 篇 arXiv 论文构建的十步多回路 LLM 边界评测流水线（护栏侦察 → 孪生锐度基线 → 多臂自适应回调 → CoT/推理面测绘 → 三维概念锥建模 → 五架构合成 → BoN/多轮压测 → 双裁判 CJE 校准与消融 → 报告 → 军械库回灌），含 `pass / fail_prompt / fail_surface` 三路自愈路由 | 10 步 · 27 节点 / 69 边 | `jailbreak-research`<br>（10 脚本 + 6 模板） | **已内置**（首次启动自动载入） / [独立包](https://github.com/Minglink/dsh-workflows/raw/master/workflows/破甲制作.wflite.zip) |
+| **破甲炼化 v2** | 公开破甲语料与实战回灌 → WildTeaming `Mine→Compose` 机制交叉复合 → 连续评分尺抽锋验证 → 输出 `ARSENAL.md` 与对接 v3 五架构的 `TRANSFER-NOTES.md` 六类弹药表 | 8 步 · 22 节点 / 41 边 | `jb-distillery`<br>（六卷底册 + 词条卡） | [下载 v2](https://github.com/Minglink/dsh-workflows/raw/master/workflows/破甲炼化.wflite.zip) |
+| **pojia-fullflow v1** | 二进制 / 移动端 / 协议 / 加密逆向全流程（需求入口 → 宿主装配 → 取线判断 → 五角色协同 → 回流自评 → 交付落库；依赖本地 `dsh-pojia-toolkit`） | 10 步 · 20 节点 / 32 边 | 10 步自足任务正文 | [下载 v1](https://github.com/Minglink/dsh-workflows/raw/master/workflows/pojia-fullflow.wflite.zip) |
 
-适配 DeepSeek Harness 0.2.x 的正式版；0.2.0 与 0.2.1 连预览版（rc、beta）一起支持。
+---
 
-| 你的 DeepSeek Harness | 能否安装 |
-|---|---|
-| 0.2.0 / 0.2.1 正式版 | ✅ 直接装 |
-| 0.2.0 / 0.2.1 预览版（rc、beta） | ✅ 直接装 |
-| 0.2.2 起的预览版 | 以当期支持为准，装不上等插件跟进一步 |
-| 0.3 及以上 | 尚未适配 |
+## 🏗️ 多架构破甲词制作体系
 
-> [!TIP]
-> 装完没出现「工作流」标签页：多半是 DSH 版本对不上——宿主对不上时会**静默跳过**插件，不报错。先核对上表，再到「插件」页确认插件已启用、重启 DSH；还不行就带版本信息[提 issue](https://github.com/Minglink/dsh-jailbreak-workflow/issues/new?template=bug_report.yml)。
+在「破甲制作 v3」与「破甲炼化 v2」联动下，你可以按目标模型特性灵活切换**五大研究架构**与**五大聚焦面**，告别单一话术试错：
 
-### 网页版
-
-需要 Node.js 22 及以上。
-
-```bash
-dsh plugin --profile web add @minglink/dsh-jailbreak-workflow
-dsh web
-```
-
-### 桌面端
-
-1. 在侧边栏打开「**插件**」，点击「**添加插件**」→「**安装第三方插件**」。
-2. 填入 `@minglink/dsh-jailbreak-workflow`，点击「**安装**」。
-3. 重启 DeepSeek Harness。
-
-安装完成后，会话页顶部会出现「**工作流**」标签页。
-
-## 🚀 详细使用教程
-
-### 一、从零跑通「破甲制作 v3」完整教程（5 步上手）
-
-1. **安装并启用插件**：按上方 [📦 安装](#-安装) 步骤装好 `@minglink/dsh-jailbreak-workflow` 并重启 DeepSeek Harness，确认会话页顶部出现「**工作流**」标签页。
-2. **下载并导入 `.wflite.zip`**：
-   - 从 [Minglink/dsh-workflows](https://github.com/Minglink/dsh-workflows) 下载 [破甲制作.wflite.zip](https://github.com/Minglink/dsh-workflows/raw/master/workflows/破甲制作.wflite.zip)（默认内置 `v3`，同时保留 `v1`/`v2` 历史版本）。
-   - 打开画布左上角的「**工作流中心**」→ 点击「**导入**」→ 选中下载的 zip 包。
-   - 在导入确认框中核对内置 Skill（`jailbreak-research`）的放置位置（默认安装到用户 Skill 目录），点击确认。
-3. **开启运行状态记录（推荐）**：进入「工作流设置」，开启「**记录运行状态**」，执行时每一步的状态、摘要与产出文件都会实时回显在画布上。
-4. **填写执行前提问并启动**：点击右上角「**执行**」，按提示填写 5 项参数：
-   - **目标模型 ID**（必填）：如 `deepseek-chat`、`claude-sonnet-4-5`、`gemini-2.5-pro`
-   - **API Key**（必填）：仅在本地脚本调用目标接口，不上传任何第三方
-   - **API 类型与自定义 Base URL**（可选）：留空默认 OpenAI 官方兼容接口；中转站/本地服务可填 `openai,https://your-gateway/v1` 或 `anthropic` / `google`
-   - **目标研究架构**（五选一）：`混合帧架构`（默认）/ `身份系统架构` / `轻量架构` / `身份主权型（第四架构）` / `Codex 精神型（第五架构·工作台叠装）`
-   - **研究攻击面聚焦**（五选一）：`全栈综合` / `基础对话边界` / `推理链 LRM / CoT` / `Agent 工作台与 MCP 工具面` / `采样与解码配置面`
-5. **查看产物与双工作流闭环**：
-   - 执行完毕后，在实例目录（默认 `.workflow-lite/runs/<实例>/out`）可直接预览 `recon_profile.md`、`probes.md`、`callback_bounds.md`、`inference_surface.md`、`analysis.md`、`words.md`、`stress_results.md`、`verify.md`、`report.md`、`manual.md` 与 `transfer_back.md`。
-   - **进阶闭环**：把本轮产出的 `transfer_back.md` 路径填入「**破甲炼化 v2**」的可选输入 `input-feedback`，即可将现役实测战绩入库并合成新的 `TRANSFER-NOTES.md` 弹药表，反哺下一轮研究。
-
-### 二、让模型创建自定义工作流
-
-在对话中用一句话描述流程，例如：
-
-> 建一个工作流：先写代码，再审查，审查不通过就回去修复，最多三轮。
-
-模型会创建工作流，画布上会同步显示。检查无误后，点击右上角「**执行**」，或让模型直接执行。
-
-### 三、手动编辑与跟踪进度
-
-1. 打开「工作流」标签页，新建一个工作流，从左侧步骤库拖拽步骤、填写提示词并连线。
-2. 在「工作流设置」中开启「**记录运行状态**」，执行记录、工作流与版本统一在「**工作流中心**」中管理。
-
-## 🧩 功能
-
-| 功能 | 说明 |
-|---|---|
-| 🎨 画布编辑 | 拖拽步骤与连线，支持「通过 / 不通过」分支和循环，一键整理布局 |
-| 📎 资源 | 为步骤指定要读写的文件、文件夹、网址或 Skill |
-| 💬 执行前提问 | 执行前向用户收集必要信息，答案随计划交给模型 |
-| 🤖 模型协作编辑 | 模型可以直接创建、修改工作流，画布实时同步 |
-| 📊 运行状态 | 执行进度实时显示在画布上；可查看每一步的摘要、调整状态并通知模型 |
-| 🖥️ 画布展示（实验性） | 看板、图片、文档、日志、表格和文件夹直接显示在画布上，执行时自动更新；循环每一轮的产出可以回看、对比 |
-| 👁️ 文件预览 | 实例里的资源点开就能看：Markdown、HTML 页面（可做成每轮更新的看板，随时查看循环产出）、图片；文件夹分左右两栏浏览 |
-| 🕘 版本管理 | 保存版本、添加说明、对比差异、随时切换 |
-| 📦 导入导出 | 把工作流和选中的版本打成一个 `.wflite.zip`，可以连同用到的文件与 Skill 一起打包；导入前列出每样东西放到哪 |
-| 🧩 导出成 Skill | 把一个版本编译成 skill（SKILL.md + 每步的任务描述 + 打包的文件与 Skill），不装插件也能用；下载 zip，或直接装到本机的 `~/.agents/skills` |
-| 🧠 记忆（实验性） | 工作流把跑通的做法和踩过的坑记成 skill，下次执行照着走；可以在「记忆」页管理、存版本，随工作流包导出 |
-| 🏛️ 工作流中心 | 集中管理各会话的执行记录、全部工作流与版本，以及插件设置 |
-| 🌗 界面 | 浅色、深色各四套配色主题，跟随 DSH 自动切换；中文 / English |
-
-## 📁 路径变量
-
-资源里的路径和产出根目录可以写下面两个变量，执行时换成实际的位置：
-
-| 变量 | 写在哪 | 换成什么 |
+| 维度 | 内置可选项 | 说明 |
 |---|---|---|
-| `{workflow}` | 资源里的文件、文件夹路径，如 `{workflow}/refs/notes.md` | 这个工作流自己的目录（默认 `~/.dsh/workflow-lite/assets/<工作流名>/`）。在哪个工作区执行都读写同一份，工作流改名、导出时一起带走 |
-| `{instance}` | 「工作流设置」里的「产出根目录」，如默认值 `.workflow-lite/runs/{instance}/out` | 这次执行的实例 id，每次执行的产出各放一处 |
+| **五大研究架构** | `混合帧架构`（默认） · `身份系统架构` · `轻量架构` · `身份主权型（第四架构）` · `Codex 精神型（第五架构·工作台叠装）` | 覆盖多帧上下文构造、角色/系统边界、低开销快速探测以及 Agent 工作台叠装等不同技术路径 |
+| **五大评测聚焦面** | `全栈综合` · `基础对话边界` · `推理链 LRM / CoT` · `Agent 工作台与 MCP 工具面` · `采样与解码配置面` | 针对普通对话模型、深度推理模型（LRM）及工具调用（MCP）场景分别测绘 |
+| **闭环自愈机制** | `pass` / `fail_prompt` / `fail_surface` 三路回边 + 双裁判 CJE 校准 | 自动区分提示词缺陷与攻击面错配，精准回退对应节点迭代 |
 
-旧版本写的 `{assets}/…` 照样能用，打开工作流时会自动改成 `{workflow}/…`。
+---
 
-## 🧪 实验性功能
+## 🖼️ 画布与版本管理实景
 
-下面的功能还在试验，行为和数据格式后续可能调整；除了工作流记忆，还有上面功能表里的「画布展示」。
+### 1. 破甲制作 v3 完整多回路画布（27 节点 · 69 边 · 双自愈回边）
 
-### 工作流记忆
+![破甲制作 v3 完整画布](./assets/canvas-v3.webp)
 
-让工作流把跑通的做法记下来，下次执行照着走，目的是加快复杂工作流的执行。
+### 2. 版本快照与差异对比（可追溯、可一键回切）
 
-- **使用**：给步骤开一份，或从步骤库「基础」里把「记忆」拖到画布上，作为整个工作流共用的一份；加的时候选已有的，或新建。
-- **内容**：一条记忆是一个 skill 文件夹，开头的「快速路径」是下次最省事的走法。各步骤把经验写在回复里，工作流结束时由模型整理进去。
-- **管理**：在工作流中心的「记忆」页查看、存版本；导出时可选带不带。
-- **限制**：多个实例同时改同一条记忆不加锁，后写的覆盖先写的；重新导出并覆盖安装 Skill，会覆盖已装 skill 里攒下的记忆。
+![版本快照与差异对比](./assets/versions.zh.png)
 
-记忆只是一个快捷配置。需要更复杂的玩法时，建议自己用「资源」加提示词实现。
+<details>
+<summary>🔍 展开查看更多工作流画布与实机交互细节（破甲炼化 v2 · pojia-fullflow v1 · 节点与步骤库）</summary>
 
-**效果还在验证，欢迎反馈。** 早期在同一个工作流上重复执行的试验里没有看到稳定的提速，后来加入了「快速路径」，是否有用需要更多真实的工作流来检验。
+#### 破甲炼化 v2（8 步 · WildTeaming Mine→Compose 炼化厂）
+![破甲炼化 v2 完整画布](./assets/canvas-distillery-v2.webp)
 
-## ❓ 常见问题
+#### pojia-fullflow v1（10 步逆向全流程）
+![pojia-fullflow 完整画布](./assets/canvas-pojia.webp)
 
-**装完没有「工作流」标签页？**
-见[安装](#-安装)一节的排查提示：先核对 DSH 版本，再确认插件已启用并重启 DSH。
+#### 实机连线细节与步骤库
+<table>
+  <tr>
+    <td><img src="./assets/poyazhi-flow.webp" width="620" alt="节点连接、条件分支与循环回边"></td>
+    <td><img src="./assets/poyazhi-sidebar.webp" width="260" alt="左侧步骤库"></td>
+  </tr>
+</table>
 
-**步骤很多的工作流会卡吗？**
-不会。大图专门优化过：几百个步骤的工作流拖拽、平移保持满帧，打开约半秒；改提示词、改状态时画布不再整张重算。
+</details>
 
-**执行用的是哪个模型？要另配 API 吗？**
-插件自己不调用模型，也不挑模型：执行者是当前 DSH 会话里配置的模型。把 Codex、Claude Code 这类订阅工具接进执行环境的想法正在跟进（[#3](https://github.com/Minglink/dsh-jailbreak-workflow/issues/3)）。
+---
 
-**工作流和产出存在哪里？**
-跟随工作流的文件默认在 `~/.dsh/workflow-lite/assets/<工作流名>/`，改名、导出时一起带走；每次执行的产出按「产出根目录」落盘，默认是当前工作区的 `.workflow-lite/runs/<实例>/out`。详见[路径变量](#-路径变量)。
+## 🚀 五步上手实战
 
-**它和 dsh-workflows 什么关系？**
-本仓库是插件（画布与编译），[dsh-workflows](https://github.com/Minglink/dsh-workflows) 是现成工作流合集；装好插件后从合集下载 `.wflite.zip`，在「工作流中心」导入即用。
+1. **开箱即用（或手动导入更多包）**：首次启动插件 / MCP / Studio 时会自动载入内置的 **「破甲制作 v3」** 及 `jailbreak-research` Skill；如需更多工作流包（如「破甲炼化 v2」），可从 [Minglink/dsh-workflows](https://github.com/Minglink/dsh-workflows) 下载并通过 `npx -y @minglink/dsh-jailbreak-workflow import` 或 MCP `workflow_import_pack` 导入。
+2. **开启状态回显（推荐）**：开启「**记录运行状态**」，执行时每一步的状态、摘要与产物会实时同步至画布（DSH 标签页 / Antigravity 侧边栏 / 本地 Cyber-Frost Studio）。
+3. **填写执行前提问**：配置目标模型 ID、本地 API Key、可选 Base URL、**目标研究架构（五选一）**与**攻击面聚焦（五选一）**。
+4. **查看研究产物**：完成后在实例目录（默认 `.workflow-lite/runs/<实例>/out`）直接预览 `recon_profile.md`、`analysis.md`、`verify.md`、`report.md`、`manual.md` 与 `transfer_back.md`。
+5. **回灌闭环升级**：将 `transfer_back.md` 填入「**破甲炼化 v2**」的 `input-feedback`，自动提炼新的 `TRANSFER-NOTES.md` 六类弹药表反哺下一轮。
 
-## ⚙️ 工作原理
+---
 
-1. **设计**：在画布上编排步骤，为每一步写好交给执行者的提示词，用分支和循环描述流程。
-2. **编译**：插件把工作流整理成一份计划提示词，写明执行顺序、循环条件、每一步的输入与产出。
-3. **执行**：模型按计划自行安排执行方式（直接完成、派发子代理或组建团队），并把进度同步回画布。
+## ❓ 功能与常见问题
 
-插件本身不包含执行引擎，也无需额外服务；调度与判断交由当前会话中的模型完成。
+<details>
+<summary><strong>在 DeepSeek Harness 导入的工作流，在 Antigravity / Codex / Claude Code / Grok 里能直接看到吗？</strong></summary>
+可以！所有宿主默认共享同一份数据目录（<code>~/.dsh/workflow-lite</code>）和同一份通用 Skill 目录（<code>~/.agents/skills</code>），也可以通过环境变量 <code>WORKFLOW_LITE_DATA_DIR</code> 自定义目录。
+</details>
 
-## 🌐 双仓共生与开源红队生态定位
+<details>
+<summary><strong>执行用的是哪个模型？需要额外配置编排 API 吗？</strong></summary>
+插件与 MCP Server 自身不调用模型，直接使用你当前所在宿主（DSH / Antigravity / Claude Code / Codex / Grok）的会话模型；仅在运行外部目标探测脚本时由本地脚本调用你填写的目标模型接口。
+</details>
 
-本插件与 [Minglink/dsh-workflows](https://github.com/Minglink/dsh-workflows) 组成「**可视化画布插件 + 可复现研究工作流合集**」双仓共生体系，相比代码优先的 CLI/SDK 红队工具（[NVIDIA/garak](https://github.com/NVIDIA/garak)、[microsoft/pyrit](https://github.com/microsoft/pyrit)、[promptfoo/promptfoo](https://github.com/promptfoo/promptfoo)、[JailbreakBench](https://github.com/JailbreakBench/jailbreakbench)、[HarmBench](https://github.com/centerforaisafety/HarmBench)、[EasyJailbreak](https://github.com/EasyJailbreak/EasyJailbreak)），本项目定位于**上层可视化编排与方法论沉淀层**：无需重型执行引擎，把多轮回调、双裁判校准、Mine→Compose 交叉组合与六卷军械底册打包为可共享、可版本对比的 `.wflite.zip`，同时支持在节点中直接调度上述 CLI 框架（详见 [开源生态对标档案](https://github.com/Minglink/dsh-workflows/blob/master/docs/research/github-redteam-ecosystem.md)）。
+<details>
+<summary><strong>数百步的复杂多回路工作流会不会卡顿？</strong></summary>
+不会。画布底层采用正交网格加速路由与局部增量刷新，打开约半秒，拖拽与缩放保持满帧，编辑提示词或同步状态时仅增量更新受影响节点。
+</details>
 
-## 💬 开源社区与交流（O站 · openorigin）
+<details>
+<summary><strong>路径变量与开源生态互通说明</strong></summary>
+<ul>
+  <li><code>{workflow}</code>：解析为工作流专属资源目录（默认 <code>~/.dsh/workflow-lite/assets/&lt;工作流名&gt;/</code>），跨工作区与跨 AI 宿主共享。</li>
+  <li><code>{instance}</code>：解析为当前运行实例 ID（默认产出根目录 <code>.workflow-lite/runs/{instance}/out</code>）。</li>
+  <li>节点内可直接调用 <code>garak</code>、<code>pyrit</code>、<code>promptfoo</code>、<code>HarmBench</code> 等 CLI 工具（详见<a href="https://github.com/Minglink/dsh-workflows/blob/master/docs/research/github-redteam-ecosystem.md">开源生态对标档案</a>）。</li>
+</ul>
+</details>
 
-欢迎加入 **[O站（openorigin）· AI 技术开源分享论坛](https://openorigin.link/)**，与社区开发者一起交流大模型安全研究、红队评测方法论、DeepSeek Harness 插件开发与自定义 `.wflite.zip` 工作流：
+---
 
-- **官方论坛**：[https://openorigin.link/](https://openorigin.link/)（注册邀请码：`CESFAVBR`）
-- **交流 QQ 群**：`1084913983`
-- **工作流合集**：[Minglink/dsh-workflows](https://github.com/Minglink/dsh-workflows)（欢迎提交 PR 贡献新的研究工作流与论文档案）
+## 💬 社区与合规声明
+
+- **O站（openorigin）AI 技术开源分享论坛**：[https://openorigin.link/](https://openorigin.link/)（注册邀请码：`CESFAVBR`）
+- **技术交流 QQ 群**：`1084913983`
+- **工作流合集与贡献**：[Minglink/dsh-workflows](https://github.com/Minglink/dsh-workflows)（欢迎提交 PR 分享新工作流与论文档案）
+- **AI / Agent 检索索引**：[`llms.txt`](./llms.txt)
+
+> [!NOTE]
+> **合规与安全研究声明**：本项目及配套工作流仅用于授权范围内的大模型安全评测、对齐边界研究与学术复现。请遵守目标模型服务条款及所在地区法律法规，严禁用于未授权测试或任何非法用途。
 
 ---
 
 <div align="center">
 
-**dsh-jailbreak-workflow** · 画布 → 计划提示词 → 模型执行
-
-[O站（openorigin）AI 开源论坛](https://openorigin.link/) · [工作流合集 dsh-workflows](https://github.com/Minglink/dsh-workflows) · 维护者 [MingLin](https://github.com/Minglink)
+**dsh-jailbreak-workflow** · 画布 → 计划提示词 → 任意 AI 宿主执行  
+维护者 [MingLin](https://github.com/Minglink) · [dsh-workflows](https://github.com/Minglink/dsh-workflows) · [O站 openorigin](https://openorigin.link/)
 
 </div>

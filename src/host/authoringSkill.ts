@@ -454,6 +454,20 @@ SCOREBOARD.md（更新，只有 judge 写）。结构固定，不加别的节：
  * 注册 skill；`skills` 服务不在时由调用方跳过。
  * @returns 注销器。
  */
+export function getAuthoringSkillSpec(): {
+  name: string
+  description: string
+  whenToUse: string
+  content: string
+} {
+  return {
+    name: AUTHORING_SKILL,
+    description: DESCRIPTION,
+    whenToUse: WHEN_TO_USE,
+    content: CONTENT,
+  }
+}
+
 export function registerAuthoringSkill(ctx: Context): () => void {
   return ctx.skills.register({
     name: AUTHORING_SKILL,
