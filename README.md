@@ -35,13 +35,7 @@
 </div>
 
 <div align="center">
-
-### 🔥 O站（openorigin）—— 破甲技术交流分享论坛
-
 破甲词配方 · 判分口径 · 模型边界实测 · 跨宿主玩法 · 90+ arXiv 论文复现 · 最新 `.wflite.zip` 工作流分享
-
-**[进入论坛 → openorigin.link](https://openorigin.link/)**　·　**官方交流 QQ 群 `1084913983`**
-
 </div>
 
 <p align="center">
