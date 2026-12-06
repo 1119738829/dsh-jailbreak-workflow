@@ -10,22 +10,35 @@
 ## Multi-Host Installation & Adapters
 All hosts share the same workflow store (`~/.dsh/workflow-lite`, overridable via `WORKFLOW_LITE_DATA_DIR`) and cross-agent skills root (`~/.agents/skills`, overridable via `WORKFLOW_LITE_SKILLS_DIR`).
 
+**Install first — this package is NOT on the npm registry.** Any `npx -y @minglink/...` form returns 404.
+
+```bash
+git clone https://github.com/Minglink/dsh-jailbreak-workflow && cd dsh-jailbreak-workflow
+pnpm install && pnpm build
+node scripts/install-local.mjs      # npm pack + npm i -g → `dsh-workflow`
+# or run from source without installing: node lib/cli.mjs <command>
+```
+
 - **DeepSeek Harness (Web / Desktop)**:
-  - `dsh plugin --profile web add @minglink/dsh-jailbreak-workflow && dsh web`
+  - `dsh plugin --profile web add <absolute path to this repo> && dsh web`
   - Native tab plugin (`lib/index.mjs` + `lib/client.js`).
 - **Google Antigravity**:
-  - `npx -y @minglink/dsh-jailbreak-workflow setup antigravity --install`
+  - `dsh-workflow setup antigravity --install`
   - Bundle at [plugins/antigravity/](./plugins/antigravity/) with `plugin.json`, `mcp_config.json`, `skills/jailbreak-workflow/SKILL.md`, `rules/AGENTS.md`, and native Sidecar UI (`sidecars/workflow_panel/`).
 - **Claude Code**:
-  - `claude mcp add jailbreak-workflow -- npx -y @minglink/dsh-jailbreak-workflow mcp`
+  - `claude mcp add jailbreak-workflow -- dsh-workflow mcp`
   - Plugin manifests at [.claude-plugin/plugin.json](./.claude-plugin/plugin.json) and [.mcp.json](./.mcp.json).
 - **OpenAI Codex**:
-  - `codex mcp add jailbreak-workflow -- npx -y @minglink/dsh-jailbreak-workflow mcp`
+  - `codex mcp add jailbreak-workflow -- dsh-workflow mcp`
   - TOML config template at [adapters/codex-mcp.toml](./adapters/codex-mcp.toml).
+- **Magpie (register once, share with every agent)**:
+  - `magpie library mcp add jailbreak-workflow dsh-workflow mcp agents=codex,antigravity,qoder,zcode,workbuddy,workbuddy-ai`
+  - `magpie library sync` then `magpie library mcp show jailbreak-workflow`
+  - No global command? `magpie library mcp add jailbreak-workflow node "<repo>\lib\cli.mjs" mcp agents=codex`
 - **Grok CLI / Cursor / Windsurf / Generic MCP**:
   - JSON config template at [adapters/grok-mcp.json](./adapters/grok-mcp.json).
 - **Standalone Local Visual Studio (Browser)**:
-  - `npx -y @minglink/dsh-jailbreak-workflow studio` (serves Cyber-Frost live HTTP + SSE canvas on `http://127.0.0.1:4318`).
+  - `dsh-workflow studio` (serves Cyber-Frost live HTTP + SSE canvas on `http://127.0.0.1:4318`).
 
 ## CLI Commands (`dsh-workflow` / `dsh-jailbreak-workflow`)
 - `dsh-workflow mcp [--data-dir <dir>] [--workspace <dir>] [--studio-port <port>]`: Start standard JSON-RPC 2.0 stdio MCP server.
@@ -33,7 +46,7 @@ All hosts share the same workflow store (`~/.dsh/workflow-lite`, overridable via
 - `dsh-workflow import <file.wflite.zip> [--name <name>] [--merge] [--overwrite-skills]`: Import a `.wflite.zip` workflow pack and install bundled Skills into `~/.agents/skills`.
 - `dsh-workflow seed [--force]`: Seed built-in starter workflow (`presets/破甲制作.wflite.zip`).
 - `dsh-workflow sync-skills`: Install built-in `workflow-authoring`, `workflow-run-state`, and `workflow-board` Skills into `~/.agents/skills`.
-- `dsh-workflow setup <antigravity|claude|codex|grok|dsh|all> [--install]`: Print or install host integration configs.
+- `dsh-workflow setup <antigravity|claude|codex|grok|magpie|dsh|all> [--install]`: Print or install host integration configs.
 
 ## MCP Tools & Resources (`src/universal/mcpServer.ts`)
 - `workflow_lite`: Full 17-action workflow graph engine (`list`, `read`, `create`, `write_node`, `set_label`, `delete_node`, `connect`, `disconnect`, `rename_workflow`, `delete_workflow`, `save_as_template`, `configure`, `write_resource`, `compile`, `runs`, `resume`, `state`).

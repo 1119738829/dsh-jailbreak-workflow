@@ -6,7 +6,7 @@
  * - `dsh-workflow studio`           Start standalone local Visual Workflow Studio (HTTP + SSE)
  * - `dsh-workflow import <zip>`     Import a `.wflite.zip` workflow pack + bundled Skills
  * - `dsh-workflow sync-skills`      Install built-in authoring/run-state/board Skills to `~/.agents/skills`
- * - `dsh-workflow setup [host]`     Print ready-to-use setup instructions for Antigravity / Claude / Codex / Grok / DSH
+ * - `dsh-workflow setup [host]`     Print ready-to-use setup instructions for Antigravity / Claude / Codex / Grok / Magpie / DSH
  *
  * @module @minglink/dsh-jailbreak-workflow/universal/cli
  */
@@ -82,7 +82,7 @@ Usage:
   dsh-workflow sync-skills [--skills-dir <dir>]
       Install built-in workflow-authoring, workflow-run-state, and workflow-board Skills.
 
-  dsh-workflow setup <antigravity|claude|codex|grok|dsh|all> [--install]
+  dsh-workflow setup <antigravity|claude|codex|grok|magpie|dsh|all> [--install]
       Show (or install with --install for antigravity) host integration configuration.
 `)
 }
@@ -100,8 +100,8 @@ async function handleSetup(target: string, installFlag: boolean): Promise<void> 
       console.log(`✅ Installed Antigravity plugin to: ${destPlugin}`)
     } else {
       console.log(`=== Google Antigravity (反重力) ===
-Option A — One-command local install:
-  npx -y @minglink/dsh-jailbreak-workflow setup antigravity --install
+Option A — One-command local install (needs the CLI on PATH, see "Install" below):
+  dsh-workflow setup antigravity --install
 
 Option B — Copy plugin directory manually:
   Source: ${srcPlugin}
@@ -113,7 +113,7 @@ Option B — Copy plugin directory manually:
   if (t === 'claude' || t === 'claude-code' || t === 'all') {
     console.log(`=== Claude Code ===
 One-command MCP registration:
-  claude mcp add jailbreak-workflow -- npx -y @minglink/dsh-jailbreak-workflow mcp
+  claude mcp add jailbreak-workflow -- dsh-workflow mcp
 
 Or load as a Claude Code plugin directory:
   claude --plugin-dir ${pkgRoot}
@@ -123,12 +123,12 @@ Or load as a Claude Code plugin directory:
   if (t === 'codex' || t === 'openai-codex' || t === 'all') {
     console.log(`=== OpenAI Codex ===
 One-command MCP registration:
-  codex mcp add jailbreak-workflow -- npx -y @minglink/dsh-jailbreak-workflow mcp
+  codex mcp add jailbreak-workflow -- dsh-workflow mcp
 
 Or add to ~/.codex/config.toml:
   [mcp_servers.jailbreak-workflow]
-  command = "npx"
-  args = ["-y", "@minglink/dsh-jailbreak-workflow", "mcp"]
+  command = "dsh-workflow"
+  args = ["mcp"]
 `)
   }
 
@@ -138,22 +138,41 @@ Add to your MCP client config JSON:
 {
   "mcpServers": {
     "jailbreak-workflow": {
-      "command": "npx",
-      "args": ["-y", "@minglink/dsh-jailbreak-workflow", "mcp"]
+      "command": "dsh-workflow",
+      "args": ["mcp"]
     }
   }
 }
 `)
   }
 
+  if (t === 'magpie' || t === 'all') {
+    console.log(`=== Magpie (统一 MCP / Skill 管理) ===
+Register the server once, then let Magpie hand it to every agent:
+  magpie library mcp add jailbreak-workflow dsh-workflow mcp agents=codex,antigravity,qoder,zcode,workbuddy,workbuddy-ai
+  magpie library sync
+  magpie library mcp show jailbreak-workflow
+
+No global install yet? Point Magpie at the source tree instead:
+  magpie library mcp add jailbreak-workflow node "${join(pkgRoot, 'lib', 'cli.mjs')}" mcp agents=codex
+
+Built-in Skills (workflow-authoring / workflow-run-state / workflow-board):
+  dsh-workflow sync-skills
+  magpie library skill hand-over workflow-authoring workflow-run-state workflow-board
+`)
+  }
+
   if (t === 'dsh' || t === 'deepseek' || t === 'all') {
     console.log(`=== DeepSeek Harness ===
 Web profile:
-  dsh plugin --profile web add @minglink/dsh-jailbreak-workflow
+  dsh plugin --profile web add ${pkgRoot}
   dsh web
 
 Desktop:
-  Plugins -> Add Plugin -> Install Third-Party Plugin -> @minglink/dsh-jailbreak-workflow
+  Plugins -> Add Plugin -> Install Third-Party Plugin -> ${pkgRoot}
+
+This package is not on the npm registry, so install it from the local path
+(or from a packed .tgz) rather than by name.
 `)
   }
 }

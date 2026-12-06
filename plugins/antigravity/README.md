@@ -11,5 +11,9 @@ Native Google Antigravity plugin bundle for `@minglink/dsh-jailbreak-workflow`.
 ## Install
 
 ```bash
-npx -y @minglink/dsh-jailbreak-workflow setup antigravity --install
+dsh-workflow setup antigravity --install
 ```
+
+Install the CLI once first (the package is not on npm): run `pnpm build` and
+`node scripts/install-local.mjs` in the repo root, or keep using the source tree
+directly with `node lib/cli.mjs setup antigravity --install`.

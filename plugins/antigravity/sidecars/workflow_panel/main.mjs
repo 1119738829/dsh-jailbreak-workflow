@@ -23,9 +23,21 @@ function resolveUniversalEntry() {
 }
 
 const entryPath = resolveUniversalEntry()
-const mod = entryPath
-  ? await import(pathToFileURL(entryPath).href)
-  : await import('@minglink/dsh-jailbreak-workflow/universal')
+
+async function loadUniversal() {
+  if (entryPath) return await import(pathToFileURL(entryPath).href)
+  try {
+    return await import('@minglink/dsh-jailbreak-workflow/universal')
+  } catch (err) {
+    throw new Error(
+      'Could not resolve the universal entry. Build the repo (pnpm build) or install the package with ' +
+        '`node scripts/install-local.mjs`, then reopen the sidecar.',
+      { cause: err },
+    )
+  }
+}
+
+const mod = await loadUniversal()
 
 const { createUniversalRuntime, renderStudioHtml } = mod
 const runtime = createUniversalRuntime()

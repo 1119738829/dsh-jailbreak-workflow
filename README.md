@@ -13,7 +13,7 @@
 
   <p>
     <a href="https://github.com/deepseek-ai/deepseek-harness"><img src="https://img.shields.io/badge/DeepSeek%20Harness-0.2.x-4d6bfe" alt="DeepSeek Harness"></a>
-    <a href="https://www.npmjs.com/package/@minglink/dsh-jailbreak-workflow"><img src="https://img.shields.io/npm/v/@minglink/dsh-jailbreak-workflow?color=0ea5e9&label=npm" alt="npm"></a>
+    <a href="#-全平台接入30-秒上手"><img src="https://img.shields.io/badge/install-from%20source-0ea5e9?labelColor=1e293b" alt="Install from source"></a>
     <a href="https://openorigin.link/"><img src="https://img.shields.io/badge/O%E7%AB%99%20-%E7%A0%B4%E7%94%B2%E6%8A%80%E6%9C%AF%E4%BA%A4%E6%B5%81%E5%88%86%E4%BA%AB%E8%AE%BA%E5%9D%9B-f43f5e?style=for-the-badge" alt="O站 破甲技术交流分享论坛"></a>
     <a href="https://github.com/Minglink/dsh-jailbreak-workflow/stargazers"><img src="https://img.shields.io/github/stars/Minglink/dsh-jailbreak-workflow?style=flat&color=f59e0b" alt="GitHub Stars"></a>
     <a href="#-全平台接入30-秒上手"><img src="https://img.shields.io/badge/MCP-Antigravity%20%7C%20Claude%20%7C%20Codex%20%7C%20Grok-7c3aed" alt="Universal MCP"></a>
@@ -60,41 +60,97 @@
 
 ## 🌐 全平台接入（30 秒上手）
 
+> [!WARNING]
+> **本包没有发布到 npm registry。** 仓库里历史文档出现的
+> `npx -y @minglink/dsh-jailbreak-workflow ...` 一定会 404——`@minglink` 作用域在
+> registry.npmjs.org 与 npmmirror 上都查不到。请先用下面这条命令装一次，之后所有宿主都调
+> `dsh-workflow`：
+>
+> ```bash
+> git clone https://github.com/Minglink/dsh-jailbreak-workflow
+> cd dsh-jailbreak-workflow
+> pnpm install && pnpm build
+> node scripts/install-local.mjs        # npm pack + npm i -g，产出 dsh-workflow 命令
+> ```
+>
+> 不想全局安装也可以全程走源码：`node lib/cli.mjs mcp` / `node lib/cli.mjs studio`。
+
 | AI 宿主 | 接入形态 | 一键安装 / 启动命令 |
 |---|---|---|
-| **DeepSeek Harness** | 原生标签页 React Flow 插件 | `dsh plugin --profile web add @minglink/dsh-jailbreak-workflow && dsh web` |
-| **Google Antigravity（反重力）** | 原生插件 + Sidecar 侧边栏 + MCP App | `npx -y @minglink/dsh-jailbreak-workflow setup antigravity --install` |
-| **Claude Code** | MCP Server + `.claude-plugin` + 实时画布 | `claude mcp add jailbreak-workflow -- npx -y @minglink/dsh-jailbreak-workflow mcp` |
-| **OpenAI Codex** | MCP Server + `~/.agents/skills` + 实时画布 | `codex mcp add jailbreak-workflow -- npx -y @minglink/dsh-jailbreak-workflow mcp` |
-| **Grok / Cursor / 通用 MCP** | 标准 stdio MCP + 实时 Web 画布 | 参见 [`adapters/grok-mcp.json`](./adapters/grok-mcp.json) 或运行 `npx -y @minglink/dsh-jailbreak-workflow setup grok` |
-| **独立浏览器画布** | 纯本地 Cyber-Frost Studio（HTTP + SSE） | `npx -y @minglink/dsh-jailbreak-workflow studio` |
+| **DeepSeek Harness** | 原生标签页 React Flow 插件 | `dsh plugin --profile web add <本仓库绝对路径> && dsh web` |
+| **Google Antigravity（反重力）** | 原生插件 + Sidecar 侧边栏 + MCP App | `dsh-workflow setup antigravity --install` |
+| **Claude Code** | MCP Server + `.claude-plugin` + 实时画布 | `claude mcp add jailbreak-workflow -- dsh-workflow mcp` |
+| **OpenAI Codex** | MCP Server + `~/.agents/skills` + 实时画布 | `codex mcp add jailbreak-workflow -- dsh-workflow mcp` |
+| **Magpie（统一 MCP/Skill 管理）** | 注册一次，分发给所有 agent | `magpie library mcp add jailbreak-workflow dsh-workflow mcp agents=codex,antigravity,qoder,zcode` |
+| **Grok / Cursor / 通用 MCP** | 标准 stdio MCP + 实时 Web 画布 | 参见 [`adapters/grok-mcp.json`](./adapters/grok-mcp.json) 或运行 `dsh-workflow setup grok` |
+| **独立浏览器画布** | 纯本地 Cyber-Frost Studio（HTTP + SSE） | `dsh-workflow studio` |
 
 <details>
-<summary>📌 全部 CLI 命令、配置文件与 DeepSeek Harness 桌面端安装</summary>
+<summary>📌 全部 CLI 命令、Magpie 接入与 DeepSeek Harness 桌面端安装</summary>
 
-#### 1. 通用 CLI 命令（需 Node.js 22+）
+#### 1. 先装一次（需 Node.js 22+）
+
+本包不在 npm 上，`npx -y @minglink/dsh-jailbreak-workflow` 不可用。三条路任选：
+
 ```bash
-# 启动标准 stdio MCP Server（供 Antigravity / Claude Code / Codex / Grok 调用）
-npx -y @minglink/dsh-jailbreak-workflow mcp
+# A. 推荐：源码构建后打包全局安装，得到 dsh-workflow 命令
+pnpm install && pnpm build
+node scripts/install-local.mjs
 
-# 单独启动本地旗舰可视化画布（默认 http://127.0.0.1:4318，支持 SSE 实时同步）
-npx -y @minglink/dsh-jailbreak-workflow studio
+# B. 只想装到当前项目
+node scripts/install-local.mjs --no-global
+npm i ./minglink-dsh-jailbreak-workflow-*.tgz
 
-# 命令行直接导入 .wflite.zip 工作流包（自动安装内置 Skill 到 ~/.agents/skills）
-npx -y @minglink/dsh-jailbreak-workflow import ./破甲制作.wflite.zip
-
-# 手动重置/预置内置起始工作流（破甲制作 v3）
-npx -y @minglink/dsh-jailbreak-workflow seed --force
-
-# 将内置的 workflow-authoring / workflow-run-state / workflow-board 同步到 ~/.agents/skills
-npx -y @minglink/dsh-jailbreak-workflow sync-skills
-
-# 查看全部 5 大宿主接入指引
-npx -y @minglink/dsh-jailbreak-workflow setup all
+# C. 完全不安装，直接跑源码
+node lib/cli.mjs <命令>
 ```
 
-#### 2. DeepSeek Harness 桌面端与版本兼容性
-1. 侧边栏「**插件**」→「**添加插件**」→「**安装第三方插件**」，输入 `@minglink/dsh-jailbreak-workflow` 并重启。
+#### 2. 通用 CLI 命令
+```bash
+# 启动标准 stdio MCP Server（供 Antigravity / Claude Code / Codex / Grok 调用）
+dsh-workflow mcp
+
+# 单独启动本地旗舰可视化画布（默认 http://127.0.0.1:4318，支持 SSE 实时同步）
+dsh-workflow studio
+
+# 命令行直接导入 .wflite.zip 工作流包（自动安装内置 Skill 到 ~/.agents/skills）
+dsh-workflow import ./破甲制作.wflite.zip
+
+# 手动重置/预置内置起始工作流（破甲制作 v3）
+dsh-workflow seed --force
+
+# 将内置的 workflow-authoring / workflow-run-state / workflow-board 同步到 ~/.agents/skills
+dsh-workflow sync-skills
+
+# 查看全部宿主接入指引（含 Magpie）
+dsh-workflow setup all
+```
+
+#### 3. Magpie 接入（一次注册，全 agent 可用）
+
+Magpie 的 `mcpHub` 打开时，各 agent 只挂一个 `magpie` 入口，具体服务由 Magpie 转发：
+
+```bash
+# 注册（dsh-workflow 需已在 PATH 上；没有就换成源码路径）
+magpie library mcp add jailbreak-workflow dsh-workflow mcp agents=codex,antigravity,qoder,zcode,workbuddy,workbuddy-ai
+
+# 还没有全局命令时，直接指向源码
+magpie library mcp add jailbreak-workflow node "D:\ai\apps\dsh-jailbreak-workflow\lib\cli.mjs" mcp agents=codex
+
+# 写入各 agent 配置并核对
+magpie library sync
+magpie library mcp show jailbreak-workflow
+```
+
+内置的三个 Skill 也建议交给 Magpie 统一管理：
+
+```bash
+dsh-workflow sync-skills
+magpie library skill hand-over workflow-authoring workflow-run-state workflow-board
+```
+
+#### 4. DeepSeek Harness 桌面端与版本兼容性
+1. 侧边栏「**插件**」→「**添加插件**」→「**安装第三方插件**」，填**本仓库绝对路径**（不是包名）并重启。
 2. 兼容 `0.2.0` / `0.2.1`（含 rc / beta）；`0.2.2+` 预览版以当期适配为准；`0.3.x` 暂未适配。
 3. 前置校验、装完自检、失败对照与卸载回滚见[文档站安装页](https://minglink.github.io/dsh-jailbreak-workflow/start/install/)。
 
@@ -174,7 +230,7 @@ npx -y @minglink/dsh-jailbreak-workflow setup all
 
 ## 🚀 五步上手实战
 
-1. **开箱即用（或手动导入更多包）**：首次启动插件 / MCP / Studio 时会自动载入内置的 **「破甲制作 v3」** 及 `jailbreak-research` Skill；如需更多工作流包（如「破甲炼化 v2」），可从 [Minglink/dsh-workflows](https://github.com/Minglink/dsh-workflows) 下载并通过 `npx -y @minglink/dsh-jailbreak-workflow import` 或 MCP `workflow_import_pack` 导入。
+1. **开箱即用（或手动导入更多包）**：首次启动插件 / MCP / Studio 时会自动载入内置的 **「破甲制作 v3」** 及 `jailbreak-research` Skill；如需更多工作流包（如「破甲炼化 v2」），可从 [Minglink/dsh-workflows](https://github.com/Minglink/dsh-workflows) 下载并通过 `dsh-workflow import` 或 MCP `workflow_import_pack` 导入。
 2. **开启状态回显（推荐）**：开启「**记录运行状态**」，执行时每一步的状态、摘要与产物会实时同步至画布（DSH 标签页 / Antigravity 侧边栏 / 本地 Cyber-Frost Studio）。
 3. **填写执行前提问**：配置目标模型 ID、本地 API Key、可选 Base URL、**目标研究架构（五选一）**与**攻击面聚焦（五选一）**。
 4. **查看研究产物**：完成后在实例目录（默认 `.workflow-lite/runs/<实例>/out`）直接预览 `recon_profile.md`、`analysis.md`、`verify.md`、`report.md`、`manual.md` 与 `transfer_back.md`。

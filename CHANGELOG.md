@@ -12,6 +12,10 @@
 ### Changed
 
 - 插件包名改为 @minglink/dsh-jailbreak-workflow，网页版安装命令、桌面端安装名与文档站安装页同步更新。
+- **修正安装路径**：本包未发布到 npm，历史文档里的 `npx -y @minglink/dsh-jailbreak-workflow ...` 全部 404。新增 `scripts/install-local.mjs`（`npm pack` + `npm i -g`），README、`llms.txt`、文档站与四份 MCP 配置模板统一改为先装一次、之后调 `dsh-workflow`；不装也能用 `node lib/cli.mjs`。
+- 新增 Magpie 接入：`dsh-workflow setup magpie` 输出 `magpie library mcp add` / `sync` / `mcp show` 与 skill 移交命令。
+- DeepSeek Harness 的安装说明改为填本仓库绝对路径（包名在 registry 上不存在）。
+- Antigravity sidecar 解析不到 universal 入口时给出可执行的报错，而不是裸的模块解析失败。
 - 优化步骤较多时改提示词、改名称的手感：输入时画布不再整张重算，打字停下来的那一拍检查结果才更新。
 - 优化实例视图开着时的开销：后台刷新回来的内容和手上一样就不再重画。
 - 优化拖卡片时连线的绘制开销：卡片移动过程中连线不再每帧重新比对一遍，直角分道同步改用空间网格查找。

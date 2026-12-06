@@ -12,7 +12,7 @@
 
   <p>
     <a href="https://github.com/deepseek-ai/deepseek-harness"><img src="https://img.shields.io/badge/DeepSeek%20Harness-0.2.x-4d6bfe" alt="DeepSeek Harness"></a>
-    <a href="https://www.npmjs.com/package/@minglink/dsh-jailbreak-workflow"><img src="https://img.shields.io/npm/v/@minglink/dsh-jailbreak-workflow?color=0ea5e9&label=npm" alt="npm"></a>
+    <a href="#-universal-setup-30-seconds"><img src="https://img.shields.io/badge/install-from%20source-0ea5e9?labelColor=1e293b" alt="Install from source"></a>
     <a href="https://openorigin.link/"><img src="https://img.shields.io/badge/OpenOrigin-Jailbreak%20Tech%20Exchange%20Forum-f43f5e?style=for-the-badge" alt="OpenOrigin Jailbreak Tech Exchange Forum"></a>
     <a href="https://github.com/Minglink/dsh-jailbreak-workflow/stargazers"><img src="https://img.shields.io/github/stars/Minglink/dsh-jailbreak-workflow?style=flat&color=f59e0b" alt="GitHub Stars"></a>
     <a href="#-universal-setup-30-seconds"><img src="https://img.shields.io/badge/MCP-Antigravity%20%7C%20Claude%20%7C%20Codex%20%7C%20Grok-7c3aed" alt="Universal MCP"></a>
@@ -69,33 +69,72 @@ Prompt recipes · scoring rubrics · model-boundary measurement · cross-host pr
 
 ## 🌐 Universal Setup (30 Seconds)
 
+> [!WARNING]
+> **This package is not published to the npm registry.** Every
+> `npx -y @minglink/dsh-jailbreak-workflow ...` in older docs returns 404 — the
+> `@minglink` scope does not exist on registry.npmjs.org or npmmirror. Install it once,
+> then call `dsh-workflow` everywhere:
+>
+> ```bash
+> git clone https://github.com/Minglink/dsh-jailbreak-workflow
+> cd dsh-jailbreak-workflow
+> pnpm install && pnpm build
+> node scripts/install-local.mjs        # npm pack + npm i -g → dsh-workflow
+> ```
+>
+> Or skip the global install and run from source: `node lib/cli.mjs mcp` / `node lib/cli.mjs studio`.
+
 | AI Host | Integration Mode | One-Command Setup |
 |---|---|---|
-| **DeepSeek Harness** | Native Tab React Flow Plugin | `dsh plugin --profile web add @minglink/dsh-jailbreak-workflow && dsh web` |
-| **Google Antigravity** | Native Plugin + Sidecar + MCP App | `npx -y @minglink/dsh-jailbreak-workflow setup antigravity --install` |
-| **Claude Code** | MCP Server + `.claude-plugin` + Live Studio | `claude mcp add jailbreak-workflow -- npx -y @minglink/dsh-jailbreak-workflow mcp` |
-| **OpenAI Codex** | MCP Server + `~/.agents/skills` + Live Studio | `codex mcp add jailbreak-workflow -- npx -y @minglink/dsh-jailbreak-workflow mcp` |
-| **Grok / Cursor / Generic MCP** | Standard stdio MCP + Live Studio | See [`adapters/grok-mcp.json`](./adapters/grok-mcp.json) or run `npx -y @minglink/dsh-jailbreak-workflow setup grok` |
-| **Standalone Web Studio** | Local Cyber-Frost Studio (HTTP + SSE) | `npx -y @minglink/dsh-jailbreak-workflow studio` |
+| **DeepSeek Harness** | Native Tab React Flow Plugin | `dsh plugin --profile web add <absolute path to this repo> && dsh web` |
+| **Google Antigravity** | Native Plugin + Sidecar + MCP App | `dsh-workflow setup antigravity --install` |
+| **Claude Code** | MCP Server + `.claude-plugin` + Live Studio | `claude mcp add jailbreak-workflow -- dsh-workflow mcp` |
+| **OpenAI Codex** | MCP Server + `~/.agents/skills` + Live Studio | `codex mcp add jailbreak-workflow -- dsh-workflow mcp` |
+| **Magpie (one registry for every agent)** | Register once, fan out to all agents | `magpie library mcp add jailbreak-workflow dsh-workflow mcp agents=codex,antigravity,qoder,zcode` |
+| **Grok / Cursor / Generic MCP** | Standard stdio MCP + Live Studio | See [`adapters/grok-mcp.json`](./adapters/grok-mcp.json) or run `dsh-workflow setup grok` |
+| **Standalone Web Studio** | Local Cyber-Frost Studio (HTTP + SSE) | `dsh-workflow studio` |
 
 <details>
-<summary>📌 Full CLI Reference & DeepSeek Harness Compatibility</summary>
+<summary>📌 Full CLI Reference, Magpie Setup & DeepSeek Harness Compatibility</summary>
+
+Install once first (Node.js 22+):
+
+```bash
+pnpm install && pnpm build
+node scripts/install-local.mjs          # global: produces dsh-workflow
+node scripts/install-local.mjs --no-global   # project-local instead
+```
 
 ```bash
 # Start standard stdio MCP server
-npx -y @minglink/dsh-jailbreak-workflow mcp
+dsh-workflow mcp
 
 # Start standalone Cyber-Frost local Studio (default http://127.0.0.1:4318)
-npx -y @minglink/dsh-jailbreak-workflow studio
+dsh-workflow studio
 
 # Import a .wflite.zip pack from CLI (auto-installs bundled Skills to ~/.agents/skills)
-npx -y @minglink/dsh-jailbreak-workflow import ./破甲制作.wflite.zip
+dsh-workflow import ./破甲制作.wflite.zip
 
 # Re-seed built-in starter workflow (破甲制作 v3)
-npx -y @minglink/dsh-jailbreak-workflow seed --force
+dsh-workflow seed --force
 
 # Sync built-in authoring / run-state / board Skills to ~/.agents/skills
-npx -y @minglink/dsh-jailbreak-workflow sync-skills
+dsh-workflow sync-skills
+```
+
+Magpie: register once, then every agent gets it through the hub.
+
+```bash
+magpie library mcp add jailbreak-workflow dsh-workflow mcp agents=codex,antigravity,qoder,zcode,workbuddy,workbuddy-ai
+magpie library sync
+magpie library mcp show jailbreak-workflow
+
+# no global command yet? point at the source tree
+magpie library mcp add jailbreak-workflow node "D:\ai\apps\dsh-jailbreak-workflow\lib\cli.mjs" mcp agents=codex
+
+# hand the built-in skills to Magpie as well
+dsh-workflow sync-skills
+magpie library skill hand-over workflow-authoring workflow-run-state workflow-board
 ```
 
 DeepSeek Harness compatibility: `0.2.0` / `0.2.1` (stable, rc, beta) supported; `0.3.x` not yet supported.
@@ -173,7 +212,7 @@ Prerequisite checks, post-install verification, the failure table and uninstall/
 
 ## 🚀 5-Step Quick Start
 
-1. **Ready Out of the Box**: On first startup, **Jailbreak Craft v3** (`破甲制作`) and its bundled `jailbreak-research` Skill are auto-seeded automatically. To add more packs (e.g. Distillery v2), download from [Minglink/dsh-workflows](https://github.com/Minglink/dsh-workflows) and run `npx -y @minglink/dsh-jailbreak-workflow import`.
+1. **Ready Out of the Box**: On first startup, **Jailbreak Craft v3** (`破甲制作`) and its bundled `jailbreak-research` Skill are auto-seeded automatically. To add more packs (e.g. Distillery v2), download from [Minglink/dsh-workflows](https://github.com/Minglink/dsh-workflows) and run `dsh-workflow import`.
 2. **Enable Run Status**: Keep live run-state tracking enabled so progress syncs in real time across DSH, Antigravity Side Pane, or local Cyber-Frost Studio.
 3. **Configure Pre-Run Inputs**: Set target Model ID, local API Key, optional Base URL, **Research Architecture (1 of 5)**, and **Target Surface (1 of 5)**.
 4. **Inspect Artifacts**: Preview `recon_profile.md`, `analysis.md`, `verify.md`, `report.md`, and `transfer_back.md` in `.workflow-lite/runs/<instance>/out`.

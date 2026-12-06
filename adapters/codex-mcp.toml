@@ -1,6 +1,7 @@
 # OpenAI Codex MCP configuration (~/.codex/config.toml)
-# Or run: codex mcp add jailbreak-workflow -- npx -y @minglink/dsh-jailbreak-workflow mcp
+# Or run: codex mcp add jailbreak-workflow -- dsh-workflow mcp
+# The package is not on npm: install it once with `node scripts/install-local.mjs`.
 
 [mcp_servers.jailbreak-workflow]
-command = "npx"
-args = ["-y", "@minglink/dsh-jailbreak-workflow", "mcp"]
+command = "dsh-workflow"
+args = ["mcp"]
