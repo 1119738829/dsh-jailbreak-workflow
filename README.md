@@ -2,7 +2,7 @@
   <img width="120" src="./assets/icon-full.webp" alt="dsh-jailbreak-workflow 图标"><br>
   <img width="340" src="./assets/wordmark.png" alt="dsh-jailbreak-workflow">
 
-  <h3>画布 → 计划提示词 → 任意 AI 宿主执行</h3>
+  <h3>画布 → 执行破甲词制作 → 任意 AI 破甲</h3>
   <p>
     <strong>跨 AI 宿主的通用可视化软工作流基础设施 & 多架构破甲词研究引擎</strong><br>
     全平台支持 <strong>DeepSeek Harness · Google Antigravity (反重力) · Claude Code · OpenAI Codex · Grok</strong><br>
@@ -232,7 +232,7 @@ npx -y @minglink/dsh-jailbreak-workflow setup all
 
 <div align="center">
 
-**dsh-jailbreak-workflow** · 画布 → 计划提示词 → 任意 AI 宿主执行  
+**dsh-jailbreak-workflow** · 画布 → 执行破甲词制作 → 任意 AI 破甲  
 维护者 [MingLin](https://github.com/Minglink) · [dsh-workflows](https://github.com/Minglink/dsh-workflows) · [O站 破甲技术交流分享论坛](https://openorigin.link/)
 
 </div>

@@ -2,7 +2,7 @@
   <img width="120" src="./assets/icon-full.webp" alt="dsh-jailbreak-workflow icon"><br>
   <img width="340" src="./assets/wordmark.png" alt="dsh-jailbreak-workflow">
 
-  <h3>Canvas → Plan Prompt → Any AI Host Execution</h3>
+  <h3>Canvas → Run Jailbreak Craft → Jailbreak Any AI</h3>
   <p>
     <strong>Universal Visual Soft-Workflow Infrastructure & Multi-Architecture LLM Red-Teaming Engine</strong><br>
     Works across <strong>DeepSeek Harness · Google Antigravity · Claude Code · OpenAI Codex · Grok</strong><br>
@@ -193,7 +193,7 @@ DeepSeek Harness compatibility: `0.2.0` / `0.2.1` (stable, rc, beta) supported; 
 
 <div align="center">
 
-**dsh-jailbreak-workflow** · Canvas → Plan Prompt → Any AI Host Execution  
+**dsh-jailbreak-workflow** · Canvas → Run Jailbreak Craft → Jailbreak Any AI  
 Maintained by [MingLin](https://github.com/Minglink) · [dsh-workflows](https://github.com/Minglink/dsh-workflows) · [openorigin](https://openorigin.link/)
 
 </div>
