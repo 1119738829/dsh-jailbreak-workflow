@@ -13,7 +13,8 @@
     <a href="https://www.npmjs.com/package/@minglink/dsh-jailbreak-workflow"><img src="https://img.shields.io/npm/v/@minglink/dsh-jailbreak-workflow?color=0ea5e9&label=npm" alt="npm"></a>
     <a href="https://github.com/Minglink/dsh-jailbreak-workflow/stargazers"><img src="https://img.shields.io/github/stars/Minglink/dsh-jailbreak-workflow?style=flat&color=f59e0b" alt="GitHub Stars"></a>
     <a href="#-universal-setup-30-seconds"><img src="https://img.shields.io/badge/MCP-Antigravity%20%7C%20Claude%20%7C%20Codex%20%7C%20Grok-7c3aed" alt="Universal MCP"></a>
-    <a href="https://github.com/deepseek-ai/deepseek-harness"><img src="https://img.shields.io/badge/DeepSeek%20Harness-0.2.x-4d6bfe" alt="DSH"></a>
+    <a href="https://openorigin.link/"><img src="https://img.shields.io/badge/openorigin%20Forum-Invite%20CESFAVBR-f59e0b" alt="openorigin"></a>
+    <a href="https://openorigin.link/"><img src="https://img.shields.io/badge/QQ%20Group-1084913983-12b7f5" alt="QQ Group"></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-22c55e" alt="License"></a>
   </p>
 
@@ -33,6 +34,10 @@
 <p align="center">
   <img src="./assets/hero.en.png" alt="dsh-jailbreak-workflow flagship hero preview" width="100%">
 </p>
+
+> [!TIP]
+> ### 🔥 Official AI Open-Source Community: OpenOrigin Forum (`O站`)
+> Join **[https://openorigin.link/](https://openorigin.link/)** (Invite Code: **`CESFAVBR`**) & **QQ Group: `1084913983`** — discuss multi-architecture LLM red-teaming, 90+ arXiv paper reproductions, and custom `.wflite.zip` workflows across DeepSeek Harness, Antigravity, Claude Code, Codex & Grok!
 
 > [!IMPORTANT]
 > **Universal Infrastructure + Built-in Starter Pack + Dual-Repo Synergy**:
@@ -91,29 +96,9 @@ DeepSeek Harness compatibility: `0.2.0` / `0.2.1` (stable, rc, beta) supported; 
 
 ## 🔬 Architecture & Technical Deep-Dive
 
-### 1. Universal Multi-Host Architecture (`1 Core + 1 MCP + N Hosts`)
+### 1. Universal Multi-Host Architecture (`1 Core + 1 MCP + 5 Hosts`)
 
-```mermaid
-flowchart TB
-  subgraph Core["Host-Agnostic Core (src/shared + src/host/store & pack & tool/handler)"]
-    C1["Graph Validator & Analyzer<br/>(validate.ts / graph.ts)"]
-    C2["Soft-Orchestration Compiler<br/>(compile.ts → Dispatch Plan)"]
-    C3["Atomic Store & Version Diff<br/>(SHA-256 + Field-Level Merge)"]
-    C4[".wflite.zip & SKILL.md Packager<br/>(Built-in 破甲制作 v3 Auto-Seed)"]
-  end
-
-  subgraph Universal["Universal Runtime (lib/universal.mjs + lib/cli.mjs · Zero DSH Runtime Deps)"]
-    U1["Standard stdio MCP Server<br/>5 Tools + ui:// MCP App Resource"]
-    U2["Cyber-Frost Visual Studio<br/>(HTTP + SSE / 60fps Drag / Auto-Layout)"]
-  end
-
-  Core --> Universal
-  Core --> DSH["DeepSeek Harness Native Plugin<br/>(lib/index.mjs + lib/client.js)"]
-  Universal --> AGY["Google Antigravity<br/>plugins/antigravity/ (Sidecar + MCP App)"]
-  Universal --> CC["Claude Code<br/>.claude-plugin/ + .mcp.json"]
-  Universal --> CX["OpenAI Codex<br/>codex mcp add + ~/.agents/skills"]
-  Universal --> GK["Grok / Cursor / Generic MCP<br/>adapters/grok-mcp.json"]
-```
+![dsh-jailbreak-workflow Universal Multi-Host Architecture](./assets/arch-universal.png)
 
 ### 2. Core Engineering Pillars
 
@@ -128,13 +113,7 @@ flowchart TB
 
 ## 🔗 Dual-Repo Synergy & Ready-Made Workflows
 
-```mermaid
-flowchart LR
-  A["dsh-jailbreak-workflow<br/>Universal Canvas & MCP Infrastructure"] -- "Built-in / Import .wflite.zip" --> B["Jailbreak Craft v3<br/>10 Steps · 27 Nodes · 69 Edges"]
-  B -- "transfer_back.md Empirical Feedback" --> C["Jailbreak Distillery v2<br/>8 Steps · 22 Nodes · 41 Edges"]
-  C -- "TRANSFER-NOTES.md 6-Class Arsenal" --> B
-  B -. "Open Research & Discussion" .-> D["openorigin.link<br/>AI Open-Source Community"]
-```
+![Dual-Repo Closed Loop & Multi-Architecture Workflow Matrix](./assets/pipeline-closed-loop.png)
 
 | Workflow Pack | Focus & Pipeline | Scale | Bundled Skill | Download |
 |---|---|---|---|---|

@@ -13,7 +13,8 @@
     <a href="https://www.npmjs.com/package/@minglink/dsh-jailbreak-workflow"><img src="https://img.shields.io/npm/v/@minglink/dsh-jailbreak-workflow?color=0ea5e9&label=npm" alt="npm"></a>
     <a href="https://github.com/Minglink/dsh-jailbreak-workflow/stargazers"><img src="https://img.shields.io/github/stars/Minglink/dsh-jailbreak-workflow?style=flat&color=f59e0b" alt="GitHub Stars"></a>
     <a href="#-全平台接入30-秒上手"><img src="https://img.shields.io/badge/MCP-Antigravity%20%7C%20Claude%20%7C%20Codex%20%7C%20Grok-7c3aed" alt="Universal MCP"></a>
-    <a href="https://github.com/deepseek-ai/deepseek-harness"><img src="https://img.shields.io/badge/DeepSeek%20Harness-0.2.x-4d6bfe" alt="DSH"></a>
+    <a href="https://openorigin.link/"><img src="https://img.shields.io/badge/O%E7%AB%99%20openorigin-AI%E5%BC%80%E6%BA%90%E8%AE%BA%E5%9D%9B%20(%E9%82%80%E8%AF%B7%E7%A0%81%20CESFAVBR)-f59e0b" alt="O站 openorigin"></a>
+    <a href="https://openorigin.link/"><img src="https://img.shields.io/badge/QQ%E7%BE%A4-1084913983-12b7f5" alt="QQ群"></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-22c55e" alt="License"></a>
   </p>
 
@@ -34,6 +35,10 @@
 <p align="center">
   <img src="./assets/hero.zh.png" alt="dsh-jailbreak-workflow 旗舰主视觉预览" width="100%">
 </p>
+
+> [!TIP]
+> ### 🔥 官方技术交流社区：O站（openorigin）AI 开源分享论坛
+> 欢迎加入 **[https://openorigin.link/](https://openorigin.link/)**（注册邀请码：**`CESFAVBR`**）与 **官方交流 QQ 群：`1084913983`** —— 交流多架构破甲词制作方法论、90+ arXiv 论文复现、Antigravity / Codex / Claude Code / DSH 跨宿主玩法与最新 `.wflite.zip` 工作流分享！
 
 > [!IMPORTANT]
 > **一次编排，全 AI 宿主通吃 + 开箱即用 + 双仓共生**：
@@ -98,29 +103,9 @@ npx -y @minglink/dsh-jailbreak-workflow setup all
 
 ## 🔬 架构与技术深度拆解
 
-### 1. 跨 AI 宿主统一基础设施架构（1 Core + 1 MCP + N 宿主）
+### 1. 跨 AI 宿主统一基础设施架构（1 Core + 1 MCP + 5 宿主）
 
-```mermaid
-flowchart TB
-  subgraph Core["宿主无关内核 (src/shared + src/host/store & pack & tool/handler)"]
-    C1["图校验与拓扑分析<br/>(validate.ts / graph.ts)"]
-    C2["软编排计划编译器<br/>(compile.ts → Dispatch Plan)"]
-    C3["原子文件仓储 & 版本 Diff<br/>(SHA-256 + 字段级合并)"]
-    C4[".wflite.zip & SKILL.md 打包器<br/>(含内置破甲制作 v3 自动预置)"]
-  end
-
-  subgraph Universal["通用基础设施层 (lib/universal.mjs + lib/cli.mjs · 零 DSH 运行时依赖)"]
-    U1["标准 stdio MCP Server<br/>5 大工具 + ui:// MCP App 资源"]
-    U2["Cyber-Frost 旗舰可视化画布<br/>(HTTP + SSE 实时同步 / 60fps 拖拽 / 拓扑整理)"]
-  end
-
-  Core --> Universal
-  Core --> DSH["DeepSeek Harness 原生插件<br/>(lib/index.mjs + lib/client.js)"]
-  Universal --> AGY["Google Antigravity (反重力)<br/>plugins/antigravity/ (Sidecar + MCP App)"]
-  Universal --> CC["Claude Code<br/>.claude-plugin/ + .mcp.json"]
-  Universal --> CX["OpenAI Codex<br/>codex mcp add + ~/.agents/skills"]
-  Universal --> GK["Grok / Cursor / 任意 MCP 客户端<br/>adapters/grok-mcp.json"]
-```
+![dsh-jailbreak-workflow 跨 AI 宿主统一基础设施架构](./assets/arch-universal.png)
 
 ### 2. 四大核心技术拆解
 
@@ -137,13 +122,7 @@ flowchart TB
 
 本仓库提供**跨宿主可视化基础设施与内置起始包**，配套仓库 [Minglink/dsh-workflows](https://github.com/Minglink/dsh-workflows) 持续维护**完整工作流合集、内置 Skill 与 90+ 篇 arXiv 论文档案**：
 
-```mermaid
-flowchart LR
-  A["dsh-jailbreak-workflow<br/>跨宿主画布 & MCP 基础设施"] -- "开箱内置 / 一键导入 .wflite.zip" --> B["破甲制作 v3<br/>10 步 · 27 节点 · 69 边"]
-  B -- "transfer_back.md 实测战绩回灌" --> C["破甲炼化 v2<br/>8 步 · 22 节点 · 41 边"]
-  C -- "TRANSFER-NOTES.md 六类弹药反哺" --> B
-  B -. "方法论沉淀 · 开源交流" .-> D["O站 openorigin.link<br/>AI 技术开源分享论坛"]
-```
+![三大专业破甲与逆向工作流制作拆解与双仓闭环](./assets/pipeline-closed-loop.png)
 
 | 预置工作流 | 核心定位与流程 | 规模 | 内置 Skill | 获取 |
 |---|---|---|---|---|
