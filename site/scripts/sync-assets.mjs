@@ -16,23 +16,40 @@ mkdirSync(OUT, { recursive: true })
 const FILES = ['icon.webp', 'icon-full.webp', 'wordmark.png']
 for (const name of FILES) copyFileSync(root(`../../assets/${name}`), `${OUT}/${name}`)
 
-/** 封面长图（2080 宽）里两块界面的区域，单位是原图像素；英文封面更高，第二块往下挪了一截。 */
+/**
+ * 封面长图里两块界面的区域。用「比例」而不是固定像素——封面重拍后高度会变，
+ * 固定像素会越界（sharp: extract_area: bad extract area）。比例按当前 2080×1200 的
+ * 版面量出，再按实际尺寸还原成像素并夹在边界内。
+ */
 const CROPS = {
   zh: {
-    'shot-design': { left: 64, top: 327, width: 1952, height: 603 },
-    'shot-run': { left: 64, top: 1826, width: 1952, height: 793 },
+    'shot-design': { x0: 0.031, y0: 0.117, x1: 0.969, y1: 0.332 },
+    'shot-run': { x0: 0.031, y0: 0.652, x1: 0.969, y1: 0.935 },
   },
   en: {
-    'shot-design': { left: 64, top: 327, width: 1952, height: 603 },
-    'shot-run': { left: 64, top: 1974, width: 1952, height: 790 },
+    'shot-design': { x0: 0.031, y0: 0.117, x1: 0.969, y1: 0.332 },
+    'shot-run': { x0: 0.031, y0: 0.705, x1: 0.969, y1: 0.972 },
   },
+}
+
+const clampRegion = (region, width, height) => {
+  const left = Math.min(Math.max(Math.round(region.x0 * width), 0), width - 1)
+  const top = Math.min(Math.max(Math.round(region.y0 * height), 0), height - 1)
+  const right = Math.min(Math.max(Math.round(region.x1 * width), left + 1), width)
+  const bottom = Math.min(Math.max(Math.round(region.y1 * height), top + 1), height)
+  return { left, top, width: right - left, height: bottom - top }
 }
 
 let count = 0
 for (const [lang, regions] of Object.entries(CROPS)) {
+  const source = root(`../../assets/hero.${lang}.png`)
+  const { width, height } = await sharp(source).metadata()
   for (const [name, region] of Object.entries(regions)) {
     const file = lang === 'zh' ? `${name}.webp` : `${name}.${lang}.webp`
-    await sharp(root(`../../assets/hero.${lang}.png`)).extract(region).webp({ quality: 90 }).toFile(`${OUT}/${file}`)
+    await sharp(source)
+      .extract(clampRegion(region, width, height))
+      .webp({ quality: 90 })
+      .toFile(`${OUT}/${file}`)
     count += 1
   }
 }
