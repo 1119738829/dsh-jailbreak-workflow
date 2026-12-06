@@ -4,7 +4,7 @@ name: docs
 # 触发范围只列站点会读的文件：站点本身、更新日志、品牌图，以及「设置项说明」检查读的两个源文件。
 on:
   push:
-    branches: [main]
+    branches: [master]
     paths:
       - 'site/**'
       - 'CHANGELOG.md'
