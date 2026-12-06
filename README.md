@@ -6,6 +6,7 @@
   <p>
     <strong>跨 AI 宿主的通用可视化软工作流基础设施 & 多架构破甲词研究引擎</strong><br>
     全平台支持 <strong>DeepSeek Harness · Google Antigravity (反重力) · Claude Code · OpenAI Codex · Grok</strong><br>
+    破甲词配方 · 判分口径 · 模型边界实测 · 跨宿主玩法 · 90+ arXiv 论文复现 · 最新 `.wflite.zip` 工作流分享<br>
     感谢社区支持 <a href="https://openorigin.link/"><strong>O站（openorigin）—— 破甲技术交流分享论坛</strong></a><br>
     开箱内置 <strong>破甲制作 v3</strong> · 与 <a href="https://github.com/Minglink/dsh-workflows"><strong>Minglink/dsh-workflows</strong></a> 双仓协同
   </p>
@@ -32,10 +33,6 @@
     <a href="#-画布实景预览">画布预览</a> ·
     <a href="#-五步上手实战">上手实战</a>
   </p>
-</div>
-
-<div align="center">
-破甲词配方 · 判分口径 · 模型边界实测 · 跨宿主玩法 · 90+ arXiv 论文复现 · 最新 `.wflite.zip` 工作流分享
 </div>
 
 <p align="center">
