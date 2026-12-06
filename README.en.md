@@ -25,13 +25,13 @@
     <a href="#-architecture--technical-deep-dive">Technical Deep-Dive</a> ·
     <a href="#-dual-repo-synergy--ready-made-workflows">Dual-Repo</a> ·
     <a href="#-multi-architecture-research-system">Architectures</a> ·
-    <a href="#-canvas--versioning-previews">Previews</a> ·
+    <a href="#-canvas-previews">Previews</a> ·
     <a href="#-5-step-quick-start">Quick Start</a>
   </p>
 </div>
 
 <p align="center">
-  <img src="./assets/hero.en.png" alt="dsh-jailbreak-workflow preview" width="100%">
+  <img src="./assets/poyazhi-canvas.webp" alt="dsh-jailbreak-workflow live canvas preview" width="100%">
 </p>
 
 > [!IMPORTANT]
@@ -154,15 +154,11 @@ flowchart LR
 
 ---
 
-## 🖼️ Canvas & Versioning Previews
+## 🖼️ Canvas Previews
 
 ### 1. Jailbreak Craft v3 Multi-Loop Canvas (27 Nodes · 69 Edges)
 
 ![Jailbreak Craft v3 full canvas](./assets/canvas-v3.webp)
-
-### 2. Version Snapshots & Diff View
-
-![Version snapshots and diff view](./assets/versions.en.png)
 
 <details>
 <summary>🔍 Expand more canvas previews (Distillery v2 · pojia-fullflow v1 · Node & Sidebar details)</summary>

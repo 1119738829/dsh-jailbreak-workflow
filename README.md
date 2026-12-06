@@ -25,14 +25,14 @@
     <a href="#-架构与技术深度拆解">技术拆解</a> ·
     <a href="#-双仓协同与预置工作流">双仓协同</a> ·
     <a href="#-多架构破甲词制作体系">多架构体系</a> ·
-    <a href="#-画布与版本管理实景">画布预览</a> ·
+    <a href="#-画布实景预览">画布预览</a> ·
     <a href="#-五步上手实战">上手实战</a> ·
     <a href="https://openorigin.link/">O站社区</a>
   </p>
 </div>
 
 <p align="center">
-  <img src="./assets/hero.zh.png" alt="dsh-jailbreak-workflow 主界面预览" width="100%">
+  <img src="./assets/poyazhi-canvas.webp" alt="dsh-jailbreak-workflow 破甲制作实机画布预览" width="100%">
 </p>
 
 > [!IMPORTANT]
@@ -165,15 +165,11 @@ flowchart LR
 
 ---
 
-## 🖼️ 画布与版本管理实景
+## 🖼️ 画布实景预览
 
 ### 1. 破甲制作 v3 完整多回路画布（27 节点 · 69 边 · 双自愈回边）
 
 ![破甲制作 v3 完整画布](./assets/canvas-v3.webp)
-
-### 2. 版本快照与差异对比（可追溯、可一键回切）
-
-![版本快照与差异对比](./assets/versions.zh.png)
 
 <details>
 <summary>🔍 展开查看更多工作流画布与实机交互细节（破甲炼化 v2 · pojia-fullflow v1 · 节点与步骤库）</summary>
