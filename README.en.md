@@ -31,7 +31,7 @@
 </div>
 
 <p align="center">
-  <img src="./assets/poyazhi-canvas.webp" alt="dsh-jailbreak-workflow live canvas preview" width="100%">
+  <img src="./assets/hero.en.png" alt="dsh-jailbreak-workflow flagship hero preview" width="100%">
 </p>
 
 > [!IMPORTANT]

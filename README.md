@@ -32,7 +32,7 @@
 </div>
 
 <p align="center">
-  <img src="./assets/poyazhi-canvas.webp" alt="dsh-jailbreak-workflow 破甲制作实机画布预览" width="100%">
+  <img src="./assets/hero.zh.png" alt="dsh-jailbreak-workflow 旗舰主视觉预览" width="100%">
 </p>
 
 > [!IMPORTANT]
