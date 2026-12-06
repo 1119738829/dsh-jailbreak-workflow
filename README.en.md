@@ -13,7 +13,7 @@
     <a href="https://www.npmjs.com/package/@minglink/dsh-jailbreak-workflow"><img src="https://img.shields.io/npm/v/@minglink/dsh-jailbreak-workflow?color=0ea5e9&label=npm" alt="npm"></a>
     <a href="https://github.com/Minglink/dsh-jailbreak-workflow/stargazers"><img src="https://img.shields.io/github/stars/Minglink/dsh-jailbreak-workflow?style=flat&color=f59e0b" alt="GitHub Stars"></a>
     <a href="#-universal-setup-30-seconds"><img src="https://img.shields.io/badge/MCP-Antigravity%20%7C%20Claude%20%7C%20Codex%20%7C%20Grok-7c3aed" alt="Universal MCP"></a>
-    <a href="https://openorigin.link/"><img src="https://img.shields.io/badge/openorigin%20Forum-Invite%20CESFAVBR-f59e0b" alt="openorigin"></a>
+    <a href="https://openorigin.link/"><img src="https://img.shields.io/badge/openorigin%20Forum-AI%20Open%20Source-f59e0b" alt="openorigin"></a>
     <a href="https://openorigin.link/"><img src="https://img.shields.io/badge/QQ%20Group-1084913983-12b7f5" alt="QQ Group"></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-22c55e" alt="License"></a>
   </p>
@@ -37,7 +37,7 @@
 
 > [!TIP]
 > ### 🔥 Official AI Open-Source Community: OpenOrigin Forum (`O站`)
-> Join **[https://openorigin.link/](https://openorigin.link/)** (Invite Code: **`CESFAVBR`**) & **QQ Group: `1084913983`** — discuss multi-architecture LLM red-teaming, 90+ arXiv paper reproductions, and custom `.wflite.zip` workflows across DeepSeek Harness, Antigravity, Claude Code, Codex & Grok!
+> Join **[https://openorigin.link/](https://openorigin.link/)** & **QQ Group: `1084913983`** — discuss multi-architecture LLM red-teaming, 90+ arXiv paper reproductions, and custom `.wflite.zip` workflows across DeepSeek Harness, Antigravity, Claude Code, Codex & Grok!
 
 > [!IMPORTANT]
 > **Universal Infrastructure + Built-in Starter Pack + Dual-Repo Synergy**:
@@ -171,7 +171,7 @@ DeepSeek Harness compatibility: `0.2.0` / `0.2.1` (stable, rc, beta) supported; 
 
 ## 💬 Community & Responsible Use
 
-- **Community Forum (openorigin)**: [https://openorigin.link/](https://openorigin.link/) (Invite code: `CESFAVBR`)
+- **Community Forum (openorigin)**: [https://openorigin.link/](https://openorigin.link/)
 - **QQ Group**: `1084913983`
 - **Workflow Packs & PRs**: [Minglink/dsh-workflows](https://github.com/Minglink/dsh-workflows)
 - **AI / Agent Index**: [`llms.txt`](./llms.txt)

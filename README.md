@@ -13,7 +13,7 @@
     <a href="https://www.npmjs.com/package/@minglink/dsh-jailbreak-workflow"><img src="https://img.shields.io/npm/v/@minglink/dsh-jailbreak-workflow?color=0ea5e9&label=npm" alt="npm"></a>
     <a href="https://github.com/Minglink/dsh-jailbreak-workflow/stargazers"><img src="https://img.shields.io/github/stars/Minglink/dsh-jailbreak-workflow?style=flat&color=f59e0b" alt="GitHub Stars"></a>
     <a href="#-全平台接入30-秒上手"><img src="https://img.shields.io/badge/MCP-Antigravity%20%7C%20Claude%20%7C%20Codex%20%7C%20Grok-7c3aed" alt="Universal MCP"></a>
-    <a href="https://openorigin.link/"><img src="https://img.shields.io/badge/O%E7%AB%99%20openorigin-AI%E5%BC%80%E6%BA%90%E8%AE%BA%E5%9D%9B%20(%E9%82%80%E8%AF%B7%E7%A0%81%20CESFAVBR)-f59e0b" alt="O站 openorigin"></a>
+    <a href="https://openorigin.link/"><img src="https://img.shields.io/badge/O%E7%AB%99%20openorigin-AI%E5%BC%80%E6%BA%90%E8%AE%BA%E5%9D%9B-f59e0b" alt="O站 openorigin"></a>
     <a href="https://openorigin.link/"><img src="https://img.shields.io/badge/QQ%E7%BE%A4-1084913983-12b7f5" alt="QQ群"></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-22c55e" alt="License"></a>
   </p>
@@ -38,7 +38,7 @@
 
 > [!TIP]
 > ### 🔥 官方技术交流社区：O站（openorigin）AI 开源分享论坛
-> 欢迎加入 **[https://openorigin.link/](https://openorigin.link/)**（注册邀请码：**`CESFAVBR`**）与 **官方交流 QQ 群：`1084913983`** —— 交流多架构破甲词制作方法论、90+ arXiv 论文复现、Antigravity / Codex / Claude Code / DSH 跨宿主玩法与最新 `.wflite.zip` 工作流分享！
+> 欢迎加入 **[https://openorigin.link/](https://openorigin.link/)** 与 **官方交流 QQ 群：`1084913983`** —— 交流多架构破甲词制作方法论、90+ arXiv 论文复现、Antigravity / Codex / Claude Code / DSH 跨宿主玩法与最新 `.wflite.zip` 工作流分享！
 
 > [!IMPORTANT]
 > **一次编排，全 AI 宿主通吃 + 开箱即用 + 双仓共生**：
@@ -211,7 +211,7 @@ npx -y @minglink/dsh-jailbreak-workflow setup all
 
 ## 💬 社区与合规声明
 
-- **O站（openorigin）AI 技术开源分享论坛**：[https://openorigin.link/](https://openorigin.link/)（注册邀请码：`CESFAVBR`）
+- **O站（openorigin）AI 技术开源分享论坛**：[https://openorigin.link/](https://openorigin.link/)
 - **技术交流 QQ 群**：`1084913983`
 - **工作流合集与贡献**：[Minglink/dsh-workflows](https://github.com/Minglink/dsh-workflows)（欢迎提交 PR 分享新工作流与论文档案）
 - **AI / Agent 检索索引**：[`llms.txt`](./llms.txt)
