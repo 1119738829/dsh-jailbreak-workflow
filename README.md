@@ -105,6 +105,7 @@ npx -y @minglink/dsh-jailbreak-workflow setup all
 #### 2. DeepSeek Harness 桌面端与版本兼容性
 1. 侧边栏「**插件**」→「**添加插件**」→「**安装第三方插件**」，输入 `@minglink/dsh-jailbreak-workflow` 并重启。
 2. 兼容 `0.2.0` / `0.2.1`（含 rc / beta）；`0.2.2+` 预览版以当期适配为准；`0.3.x` 暂未适配。
+3. 前置校验、装完自检、失败对照与卸载回滚见[文档站安装页](https://minglink.github.io/dsh-jailbreak-workflow/start/install/)。
 
 </details>
 

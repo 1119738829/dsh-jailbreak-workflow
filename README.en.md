@@ -100,6 +100,8 @@ npx -y @minglink/dsh-jailbreak-workflow sync-skills
 
 DeepSeek Harness compatibility: `0.2.0` / `0.2.1` (stable, rc, beta) supported; `0.3.x` not yet supported.
 
+Prerequisite checks, post-install verification, the failure table and uninstall/rollback are on the [docs install page](https://minglink.github.io/dsh-jailbreak-workflow/en/start/install/).
+
 </details>
 
 ---
