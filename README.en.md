@@ -6,14 +6,15 @@
   <p>
     <strong>Universal Visual Soft-Workflow Infrastructure & Multi-Architecture LLM Red-Teaming Engine</strong><br>
     Works across <strong>DeepSeek Harness · Google Antigravity · Claude Code · OpenAI Codex · Grok</strong><br>
+    Community: <a href="https://openorigin.link/"><strong>OpenOrigin — Jailbreak Tech Exchange Forum</strong></a><br>
     Built-in <strong>Jailbreak Craft v3</strong> · Dual-repo synergy with <a href="https://github.com/Minglink/dsh-workflows"><strong>Minglink/dsh-workflows</strong></a>
   </p>
 
   <p>
     <a href="https://www.npmjs.com/package/@minglink/dsh-jailbreak-workflow"><img src="https://img.shields.io/npm/v/@minglink/dsh-jailbreak-workflow?color=0ea5e9&label=npm" alt="npm"></a>
+    <a href="https://openorigin.link/"><img src="https://img.shields.io/badge/OpenOrigin-Jailbreak%20Tech%20Exchange%20Forum-f43f5e?style=for-the-badge" alt="OpenOrigin Jailbreak Tech Exchange Forum"></a>
     <a href="https://github.com/Minglink/dsh-jailbreak-workflow/stargazers"><img src="https://img.shields.io/github/stars/Minglink/dsh-jailbreak-workflow?style=flat&color=f59e0b" alt="GitHub Stars"></a>
     <a href="#-universal-setup-30-seconds"><img src="https://img.shields.io/badge/MCP-Antigravity%20%7C%20Claude%20%7C%20Codex%20%7C%20Grok-7c3aed" alt="Universal MCP"></a>
-    <a href="https://openorigin.link/"><img src="https://img.shields.io/badge/openorigin%20Forum-AI%20Open%20Source-f59e0b" alt="openorigin"></a>
     <a href="https://openorigin.link/"><img src="https://img.shields.io/badge/QQ%20Group-1084913983-12b7f5" alt="QQ Group"></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-22c55e" alt="License"></a>
   </p>
@@ -21,6 +22,7 @@
   <p>
     <a href="./README.md">简体中文</a> · English · <a href="./llms.txt">AI Index (<code>llms.txt</code>)</a>
     <br>
+    <a href="https://openorigin.link/"><strong>🔥 Forum</strong></a> ·
     <a href="#-key-advantages">Advantages</a> ·
     <a href="#-universal-setup-30-seconds">Universal Setup</a> ·
     <a href="#-architecture--technical-deep-dive">Technical Deep-Dive</a> ·
@@ -31,13 +33,20 @@
   </p>
 </div>
 
+<div align="center">
+
+### 🔥 OpenOrigin — Jailbreak Tech Exchange Forum
+
+Prompt recipes · scoring rubrics · model-boundary measurement · cross-host practice · 90+ arXiv reproductions · latest `.wflite.zip` packs
+
+**[Join the forum → openorigin.link](https://openorigin.link/)**　·　**QQ Group `1084913983`**
+
+</div>
+
 <p align="center">
   <img src="./assets/hero.en.png" alt="dsh-jailbreak-workflow flagship hero preview" width="100%">
 </p>
 
-> [!TIP]
-> ### 🔥 Official AI Open-Source Community: OpenOrigin Forum (`O站`)
-> Join **[https://openorigin.link/](https://openorigin.link/)** & **QQ Group: `1084913983`** — discuss multi-architecture LLM red-teaming, 90+ arXiv paper reproductions, and custom `.wflite.zip` workflows across DeepSeek Harness, Antigravity, Claude Code, Codex & Grok!
 
 > [!IMPORTANT]
 > **Universal Infrastructure + Built-in Starter Pack + Dual-Repo Synergy**:
@@ -171,7 +180,7 @@ DeepSeek Harness compatibility: `0.2.0` / `0.2.1` (stable, rc, beta) supported; 
 
 ## 💬 Community & Responsible Use
 
-- **Community Forum (openorigin)**: [https://openorigin.link/](https://openorigin.link/)
+- **Community Forum (O站 / OpenOrigin — Jailbreak Tech Exchange Forum)**: [https://openorigin.link/](https://openorigin.link/) · QQ Group `1084913983`
 - **QQ Group**: `1084913983`
 - **Workflow Packs & PRs**: [Minglink/dsh-workflows](https://github.com/Minglink/dsh-workflows)
 - **AI / Agent Index**: [`llms.txt`](./llms.txt)

@@ -6,14 +6,15 @@
   <p>
     <strong>跨 AI 宿主的通用可视化软工作流基础设施 & 多架构破甲词研究引擎</strong><br>
     全平台支持 <strong>DeepSeek Harness · Google Antigravity (反重力) · Claude Code · OpenAI Codex · Grok</strong><br>
+    官方社区 <a href="https://openorigin.link/"><strong>O站（openorigin）—— 破甲技术交流分享论坛</strong></a><br>
     开箱内置 <strong>破甲制作 v3</strong> · 与 <a href="https://github.com/Minglink/dsh-workflows"><strong>Minglink/dsh-workflows</strong></a> 双仓协同
   </p>
 
   <p>
     <a href="https://www.npmjs.com/package/@minglink/dsh-jailbreak-workflow"><img src="https://img.shields.io/npm/v/@minglink/dsh-jailbreak-workflow?color=0ea5e9&label=npm" alt="npm"></a>
+    <a href="https://openorigin.link/"><img src="https://img.shields.io/badge/O%E7%AB%99%20-%E7%A0%B4%E7%94%B2%E6%8A%80%E6%9C%AF%E4%BA%A4%E6%B5%81%E5%88%86%E4%BA%AB%E8%AE%BA%E5%9D%9B-f43f5e?style=for-the-badge" alt="O站 破甲技术交流分享论坛"></a>
     <a href="https://github.com/Minglink/dsh-jailbreak-workflow/stargazers"><img src="https://img.shields.io/github/stars/Minglink/dsh-jailbreak-workflow?style=flat&color=f59e0b" alt="GitHub Stars"></a>
     <a href="#-全平台接入30-秒上手"><img src="https://img.shields.io/badge/MCP-Antigravity%20%7C%20Claude%20%7C%20Codex%20%7C%20Grok-7c3aed" alt="Universal MCP"></a>
-    <a href="https://openorigin.link/"><img src="https://img.shields.io/badge/O%E7%AB%99%20openorigin-AI%E5%BC%80%E6%BA%90%E8%AE%BA%E5%9D%9B-f59e0b" alt="O站 openorigin"></a>
     <a href="https://openorigin.link/"><img src="https://img.shields.io/badge/QQ%E7%BE%A4-1084913983-12b7f5" alt="QQ群"></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-22c55e" alt="License"></a>
   </p>
@@ -21,24 +22,31 @@
   <p>
     简体中文 · <a href="./README.en.md">English</a> · <a href="./llms.txt">AI 检索索引 (<code>llms.txt</code>)</a>
     <br>
+    <a href="https://openorigin.link/"><strong>🔥 O站社区</strong></a> ·
     <a href="#-核心优势">核心优势</a> ·
     <a href="#-全平台接入30-秒上手">全平台接入</a> ·
     <a href="#-架构与技术深度拆解">技术拆解</a> ·
     <a href="#-双仓协同与预置工作流">双仓协同</a> ·
     <a href="#-多架构破甲词制作体系">多架构体系</a> ·
     <a href="#-画布实景预览">画布预览</a> ·
-    <a href="#-五步上手实战">上手实战</a> ·
-    <a href="https://openorigin.link/">O站社区</a>
+    <a href="#-五步上手实战">上手实战</a>
   </p>
+</div>
+
+<div align="center">
+
+### 🔥 O站（openorigin）—— 破甲技术交流分享论坛
+
+破甲词配方 · 判分口径 · 模型边界实测 · 跨宿主玩法 · 90+ arXiv 论文复现 · 最新 `.wflite.zip` 工作流分享
+
+**[进入论坛 → openorigin.link](https://openorigin.link/)**　·　**官方交流 QQ 群 `1084913983`**
+
 </div>
 
 <p align="center">
   <img src="./assets/hero.zh.png" alt="dsh-jailbreak-workflow 旗舰主视觉预览" width="100%">
 </p>
 
-> [!TIP]
-> ### 🔥 官方技术交流社区：O站（openorigin）AI 开源分享论坛
-> 欢迎加入 **[https://openorigin.link/](https://openorigin.link/)** 与 **官方交流 QQ 群：`1084913983`** —— 交流多架构破甲词制作方法论、90+ arXiv 论文复现、Antigravity / Codex / Claude Code / DSH 跨宿主玩法与最新 `.wflite.zip` 工作流分享！
 
 > [!IMPORTANT]
 > **一次编排，全 AI 宿主通吃 + 开箱即用 + 双仓共生**：
@@ -211,7 +219,7 @@ npx -y @minglink/dsh-jailbreak-workflow setup all
 
 ## 💬 社区与合规声明
 
-- **O站（openorigin）AI 技术开源分享论坛**：[https://openorigin.link/](https://openorigin.link/)
+- **O站（openorigin）—— 破甲技术交流分享论坛**：[https://openorigin.link/](https://openorigin.link/) · QQ 群 `1084913983`
 - **技术交流 QQ 群**：`1084913983`
 - **工作流合集与贡献**：[Minglink/dsh-workflows](https://github.com/Minglink/dsh-workflows)（欢迎提交 PR 分享新工作流与论文档案）
 - **AI / Agent 检索索引**：[`llms.txt`](./llms.txt)
@@ -224,6 +232,6 @@ npx -y @minglink/dsh-jailbreak-workflow setup all
 <div align="center">
 
 **dsh-jailbreak-workflow** · 画布 → 计划提示词 → 任意 AI 宿主执行  
-维护者 [MingLin](https://github.com/Minglink) · [dsh-workflows](https://github.com/Minglink/dsh-workflows) · [O站 openorigin](https://openorigin.link/)
+维护者 [MingLin](https://github.com/Minglink) · [dsh-workflows](https://github.com/Minglink/dsh-workflows) · [O站 破甲技术交流分享论坛](https://openorigin.link/)
 
 </div>
