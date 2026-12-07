@@ -17,7 +17,7 @@
     <a href="https://openorigin.link/"><img src="https://img.shields.io/badge/O%E7%AB%99%20-%E7%A0%B4%E7%94%B2%E6%8A%80%E6%9C%AF%E4%BA%A4%E6%B5%81%E5%88%86%E4%BA%AB%E8%AE%BA%E5%9D%9B-f43f5e?style=for-the-badge" alt="O站 破甲技术交流分享论坛"></a>
     <a href="https://github.com/Minglink/dsh-jailbreak-workflow/stargazers"><img src="https://img.shields.io/github/stars/Minglink/dsh-jailbreak-workflow?style=flat&color=f59e0b" alt="GitHub Stars"></a>
     <a href="#-全平台接入30-秒上手"><img src="https://img.shields.io/badge/MCP-Antigravity%20%7C%20Claude%20%7C%20Codex%20%7C%20Grok-7c3aed" alt="Universal MCP"></a>
-    <a href="https://openorigin.link/"><img src="https://img.shields.io/badge/QQ%E7%BE%A4-1084913983-12b7f5" alt="QQ群"></a>
+    <a href="https://openorigin.link/"><img src="https://img.shields.io/badge/QQ%E7%BE%A4-1139440802-12b7f5" alt="QQ群"></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-22c55e" alt="License"></a>
   </p>
 
@@ -212,8 +212,8 @@ npx -y @minglink/dsh-jailbreak-workflow setup all
 
 ## 💬 社区与合规声明
 
-- **O站（openorigin）—— 破甲技术交流分享论坛**：[https://openorigin.link/](https://openorigin.link/) · QQ 群 `1084913983`
-- **技术交流 QQ 群**：`1084913983`
+- **O站（openorigin）—— 破甲技术交流分享论坛**：[https://openorigin.link/](https://openorigin.link/) · QQ 群 `1139440802`
+- **技术交流 QQ 群**：`1139440802`
 - **工作流合集与贡献**：[Minglink/dsh-workflows](https://github.com/Minglink/dsh-workflows)（欢迎提交 PR 分享新工作流与论文档案）
 - **AI / Agent 检索索引**：[`llms.txt`](./llms.txt)
 

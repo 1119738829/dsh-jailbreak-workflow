@@ -56,7 +56,7 @@ All hosts share the same workflow store (`~/.dsh/workflow-lite`, overridable via
 - **`pojia-fullflow v1`**: 10-stage, 20-node, 32-edge binary/mobile/protocol/crypto reverse-engineering pipeline.
 
 ## Community & Responsible Use
-- Official Jailbreak Tech Exchange Forum (O站 / OpenOrigin): https://openorigin.link/ (QQ Group: `1084913983`)
+- Official Jailbreak Tech Exchange Forum (O站 / OpenOrigin): https://openorigin.link/ (QQ Group: `1139440802`)
 - Responsible Use: Strictly for authorized LLM safety evaluation, alignment boundary research, and academic reproducibility.
 
 ## Keywords

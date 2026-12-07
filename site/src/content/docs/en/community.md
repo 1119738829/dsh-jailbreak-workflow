@@ -13,7 +13,7 @@ The official community. This is where the discussion happens:
 - cross-host practice on Antigravity / Codex / Claude Code / DSH
 - the latest `.wflite.zip` packs and 90+ arXiv reproductions
 
-**Forum**: <https://openorigin.link/> · **Official QQ group**: `1084913983`
+**Forum**: <https://openorigin.link/> · **Official QQ group**: `1139440802`
 
 ## Check these before asking
 

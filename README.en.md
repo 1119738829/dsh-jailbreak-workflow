@@ -16,7 +16,7 @@
     <a href="https://openorigin.link/"><img src="https://img.shields.io/badge/OpenOrigin-Jailbreak%20Tech%20Exchange%20Forum-f43f5e?style=for-the-badge" alt="OpenOrigin Jailbreak Tech Exchange Forum"></a>
     <a href="https://github.com/Minglink/dsh-jailbreak-workflow/stargazers"><img src="https://img.shields.io/github/stars/Minglink/dsh-jailbreak-workflow?style=flat&color=f59e0b" alt="GitHub Stars"></a>
     <a href="#-universal-setup-30-seconds"><img src="https://img.shields.io/badge/MCP-Antigravity%20%7C%20Claude%20%7C%20Codex%20%7C%20Grok-7c3aed" alt="Universal MCP"></a>
-    <a href="https://openorigin.link/"><img src="https://img.shields.io/badge/QQ%20Group-1084913983-12b7f5" alt="QQ Group"></a>
+    <a href="https://openorigin.link/"><img src="https://img.shields.io/badge/QQ%20Group-1139440802-12b7f5" alt="QQ Group"></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-22c55e" alt="License"></a>
   </p>
 
@@ -40,7 +40,7 @@
 
 Prompt recipes · scoring rubrics · model-boundary measurement · cross-host practice · 90+ arXiv reproductions · latest `.wflite.zip` packs
 
-**[Join the forum → openorigin.link](https://openorigin.link/)**　·　**QQ Group `1084913983`**
+**[Join the forum → openorigin.link](https://openorigin.link/)**　·　**QQ Group `1139440802`**
 
 </div>
 
@@ -183,8 +183,8 @@ Prerequisite checks, post-install verification, the failure table and uninstall/
 
 ## 💬 Community & Responsible Use
 
-- **Community Forum (O站 / OpenOrigin — Jailbreak Tech Exchange Forum)**: [https://openorigin.link/](https://openorigin.link/) · QQ Group `1084913983`
-- **QQ Group**: `1084913983`
+- **Community Forum (O站 / OpenOrigin — Jailbreak Tech Exchange Forum)**: [https://openorigin.link/](https://openorigin.link/) · QQ Group `1139440802`
+- **QQ Group**: `1139440802`
 - **Workflow Packs & PRs**: [Minglink/dsh-workflows](https://github.com/Minglink/dsh-workflows)
 - **AI / Agent Index**: [`llms.txt`](./llms.txt)
 

@@ -13,7 +13,7 @@ description: O站（openorigin）破甲技术交流分享论坛、官方 QQ 群�
 - Antigravity / Codex / Claude Code / DSH 的跨宿主玩法
 - 最新 `.wflite.zip` 工作流与 90+ 篇 arXiv 论文复现
 
-**论坛**：<https://openorigin.link/>　·　**官方交流 QQ 群**：`1084913983`
+**论坛**：<https://openorigin.link/>　·　**官方交流 QQ 群**：`1139440802`
 
 ## 提问前先自查
 
