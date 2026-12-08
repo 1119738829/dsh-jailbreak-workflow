@@ -49,14 +49,17 @@ jobs:
       - run: pnpm test
 
       # 校验 tarball 真带了运行期文件（lib/ 与 presets/），防止发出空壳。
+      # 先落盘清单再 grep：管道给 head/grep 会被 SIGPIPE 判 141，平白让发布失败。
       - name: Inspect tarball
         run: |
           pnpm pack --pack-destination "$RUNNER_TEMP"
-          TGZ=$(ls "$RUNNER_TEMP"/*.tgz | head -1)
+          TGZ=$(ls "$RUNNER_TEMP"/*.tgz)
           echo "tarball: $TGZ"
-          tar -tzf "$TGZ" | head -40
-          tar -tzf "$TGZ" | grep -q '^package/lib/index.mjs$' || { echo "缺少 lib/index.mjs，拒绝发布"; exit 1; }
-          tar -tzf "$TGZ" | grep -q '^package/presets/' || { echo "缺少 presets/，拒绝发布"; exit 1; }
+          tar -tzf "$TGZ" > "$RUNNER_TEMP/list.txt"
+          wc -l "$RUNNER_TEMP/list.txt"
+          sed -n '1,40p' "$RUNNER_TEMP/list.txt"
+          grep -q '^package/lib/index.mjs$' "$RUNNER_TEMP/list.txt" || { echo "缺少 lib/index.mjs，拒绝发布"; exit 1; }
+          grep -q '^package/presets/' "$RUNNER_TEMP/list.txt" || { echo "缺少 presets/，拒绝发布"; exit 1; }
 
       - name: Publish to npm
         if: env.NODE_AUTH_TOKEN != '' && (github.event_name == 'push' || inputs.publish)
