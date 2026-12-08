@@ -1,0 +1,73 @@
+name: release
+
+# 打 tag 即发布：构建 → 全套门禁 → npm（带 provenance）→ GitHub Release。
+# tag 约定见 AGENTS.md「发布与推送」：workflow-lite-v<ver>。
+# 需要仓库 secret NPM_TOKEN（npmjs 官方源的 automation token）；
+# 没有 token 时只跑门禁与打包检查，不发布，并在日志里明说原因。
+on:
+  push:
+    tags:
+      - 'workflow-lite-v*'
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 真的发布到 npm 并建 Release（取消勾选＝只跑门禁）
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: package.json
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      # 发布前先构建再验证：打包守卫读 lib/，没构建就整块跳过。
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run build
+      - run: pnpm run notices:check
+      - run: pnpm run typecheck
+      - run: pnpm run lint
+      - run: pnpm test
+
+      # 校验 tarball 真带了运行期文件（lib/ 与 presets/），防止发出空壳。
+      - name: Inspect tarball
+        run: |
+          pnpm pack --pack-destination "$RUNNER_TEMP"
+          TGZ=$(ls "$RUNNER_TEMP"/*.tgz | head -1)
+          echo "tarball: $TGZ"
+          tar -tzf "$TGZ" | head -40
+          tar -tzf "$TGZ" | grep -q '^package/lib/index.mjs$' || { echo "缺少 lib/index.mjs，拒绝发布"; exit 1; }
+          tar -tzf "$TGZ" | grep -q '^package/presets/' || { echo "缺少 presets/，拒绝发布"; exit 1; }
+
+      - name: Publish to npm
+        if: env.NODE_AUTH_TOKEN != '' && (github.event_name == 'push' || inputs.publish)
+        run: npm publish "$RUNNER_TEMP"/*.tgz --provenance --access public
+
+      - name: Skip publish (no token)
+        if: env.NODE_AUTH_TOKEN == ''
+        run: echo "::warning::NPM_TOKEN 未配置，只跑了门禁与打包检查，未发布。"
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/') && env.NODE_AUTH_TOKEN != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --generate-notes
